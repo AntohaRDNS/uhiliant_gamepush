@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://b8fptph1ueqdu"]
+[gd_scene load_steps=12 format=3 uid="uid://b8fptph1ueqdu"]
 
 [ext_resource type="Script" uid="uid://b5gd5k6ql1tv7" path="res://Screens/ScreenQuizz/Result/Result.gd" id="2_4h0pb"]
 [ext_resource type="Texture2D" uid="uid://dmht81oahnlk" path="res://Screens/ScreenQuizz/Result/appearance/rectangle.png" id="2_rigbs"]
@@ -10,8 +10,34 @@
 [ext_resource type="Animation" uid="uid://cmsicu2n6t6vk" path="res://Screens/ScreenQuizz/Result/animations/hide.anim" id="9_tscw2"]
 [ext_resource type="Animation" uid="uid://bxw5h4mmy1xu2" path="res://Screens/ScreenQuizz/Result/animations/idle.anim" id="9_vqc07"]
 
+[sub_resource type="Animation" id="Animation_iiocl"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("offset:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1e-05, 0, 0, 0, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("offset:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1e-05, 0, 0, 0, 0),
+"times": PackedFloat32Array(0)
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_oxu1i"]
 _data = {
+&"RESET": SubResource("Animation_iiocl"),
 &"hidden": ExtResource("7_vqc07"),
 &"hide": ExtResource("9_tscw2"),
 &"idle": ExtResource("9_vqc07"),
@@ -37,7 +63,7 @@ metadata/_custom_type_script = "uid://b5gd5k6ql1tv7"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_4dnsm")
-volume_db = -50.0
+volume_db = -60.0
 playback_type = 2
 
 [node name="Timer" type="Timer" parent="."]
@@ -53,6 +79,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
 pivot_offset = Vector2(960, 540)
 
 [node name="Button" parent="offset" instance=ExtResource("8_agho6")]

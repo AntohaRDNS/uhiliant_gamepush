@@ -1,11 +1,12 @@
-extends ScreenInfoButton
+extends Screen
 class_name ScreenEnd
+
+
+@onready var label: RichTextLabelAdvanced = %Label
+const game_over_text: String = "ИГРА ОКОНЧЕНА! ПОЗДРАВЛЯЕМ! ВЫ ПРОШЛИ ЕЁ НА 100 ПРОЦЕНТОВ!"
 
 
 func initialize_screen(_screen_data: ScreenData):
 	super(_screen_data)
-	pass
+	label.print_text(game_over_text)
 	
-	
-func _screen_complite(_fader_method_name: String = "fade_to_black") -> void:
-	pass

@@ -1,9 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://bxy31esa01hc4"]
-
-[ext_resource type="Script" uid="uid://d6tlk4b4ybac" path="res://WebDownloader/WebDownloaderAdvanced.gd" id="1_ser7o"]
-
-[node name="WebDownloader" type="Node"]
-script = ExtResource("1_ser7o")
-
-[node name="HTTPRequest" type="HTTPRequest" parent="."]
-unique_name_in_owner = true

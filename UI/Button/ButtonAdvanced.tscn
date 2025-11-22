@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://o0lk0w3dqiap"]
 
-[ext_resource type="Theme" uid="uid://cwpynsfu56myj" path="res://UI/Themes/theme_button_green.tres" id="1_jp0rm"]
+[ext_resource type="Theme" uid="uid://cwpynsfu56myj" path="res://UI/Themes/theme_button.tres" id="1_jp0rm"]
 [ext_resource type="Script" uid="uid://cc6hkluafxy7i" path="res://UI/Button/ButtonAdvanced.gd" id="2_xxxt5"]
 [ext_resource type="AudioStream" uid="uid://b4rt2eqt0c1s2" path="res://UI/Button/audio/button_hover/buttons_hover_audio_stream_randomizer.tres" id="3_sx8no"]
 [ext_resource type="Animation" uid="uid://dn6k0g2rsjaqf" path="res://UI/Button/animations/default.anim" id="8_rru1h"]
@@ -21,7 +21,7 @@ _data = {
 }
 
 [node name="ButtonAdvanced" type="Button"]
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(120, 120)
 offset_right = 100.0
 offset_bottom = 100.0
 pivot_offset = Vector2(50, 50)
@@ -30,6 +30,8 @@ size_flags_vertical = 4
 theme = ExtResource("1_jp0rm")
 disabled = true
 text = "A"
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("2_xxxt5")
 animation_curve = SubResource("Curve_c153v")
 audio_streams_hover = ExtResource("3_sx8no")
@@ -43,7 +45,8 @@ libraries = {
 
 [node name="audio_stream_player_standart" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
-volume_db = 5.0
+volume_db = -5.0
+bus = &"SFX"
 playback_type = 1
 
 [connection signal="button_down" from="." to="." method="on_button_down"]

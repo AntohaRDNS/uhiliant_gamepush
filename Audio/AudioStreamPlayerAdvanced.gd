@@ -6,6 +6,8 @@ class_name AudioStreamPlayerAdvanced
 var volume_init: float
 var tween: Tween
 var is_initialized: bool = false
+var pause_time: float
+@onready var timer_splitted: Timer = $timer_splitted
 
 
 func _ready() -> void:
@@ -15,10 +17,33 @@ func _ready() -> void:
 	pass
 
 
-func play_advanced(audio: AudioStreamMP3) -> void:
+func play_advanced(_audio: AudioStreamMP3) -> void:
 	await get_tree().create_timer(delay).timeout
-	stream = audio
+	AudioServer.register_stream_as_sample(_audio)
+	stream = _audio
 	play()
+
+	pass
+	
+
+func play_advanced_splitted_1st_part(_audio: AudioStreamMP3, _pause_time: float):
+	await get_tree().create_timer(delay).timeout
+	AudioServer.register_stream_as_sample(_audio)
+	stream = _audio
+	pause_time = _pause_time
+	play()
+	timer_splitted.start(pause_time)
+	await timer_splitted.timeout
+	stop()
+	pass
+
+
+func play_advanced_splitted_2nd_part():
+	if(timer_splitted != null && !timer_splitted.is_stopped()):
+		timer_splitted.stop()
+		
+	play(pause_time)
+	await finished
 	pass
 
 

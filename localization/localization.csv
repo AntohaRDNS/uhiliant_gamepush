@@ -1,0 +1,9 @@
+keys,ru,en
+BUTTON_CONTINUE_GAME, ПРОДОЛЖИТЬ ИГРУ , CONTINUE GAME
+BUTTON_RESET_GAME, СБРОСИТЬ ИГРУ , RESET GAME
+BUTTON_DISABLE_ADS, ОТКЛЮЧИТЬ РЕКЛАМУ , DISABLE ADS
+BUTTON_SHOW_REWARD_AND_CONTINUE_GAME," ПОСМОТРЕТЬ РЕКЛАМУ      
+ И ПРОДОЛЖИТЬ ИГРУ  ",
+LABEL_GAME_OVER, ИГРА ОКОНЧЕНА ,
+LABEL_MONEY, ЗОЛОТО : ,
+LABEL_COMPLITED, ПРОЙДЕНО: ,

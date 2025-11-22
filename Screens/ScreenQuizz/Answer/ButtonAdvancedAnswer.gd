@@ -17,29 +17,18 @@ func play_negative() -> void:
 	audio_stream_player_impact.play()
 	
 	tween = get_tree().create_tween()
-	color_highlight = Color(0.849, 0, 0.285)
-	tween.tween_method(_stylebox_animation, 0.0, 1.0, tween_duration)
-	
-	pass
-
-
-func play_neutral() -> void:
-	audio_stream_player_impact.stream = audio_streams_impact.get_clip_stream(1)
-	audio_stream_player_impact.play()
-	
-	tween = get_tree().create_tween()
-	color_highlight = Color.ORANGE
+	color_highlight = Color.ORANGE_RED
 	tween.tween_method(_stylebox_animation, 0.0, 1.0, tween_duration)
 	
 	pass
 
 
 func play_positive() -> void:
-	audio_stream_player_impact.stream = audio_streams_impact.get_clip_stream(2)
+	audio_stream_player_impact.stream = audio_streams_impact.get_clip_stream(1)
 	audio_stream_player_impact.play()
 	
 	tween = get_tree().create_tween()
-	color_highlight = Color.YELLOW
+	color_highlight = Color.LIME_GREEN
 	tween.tween_method(_stylebox_animation, 0.0, 1.0, tween_duration)
 	
 	pass

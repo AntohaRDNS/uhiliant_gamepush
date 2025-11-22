@@ -80,7 +80,11 @@ func on_button_pressed() -> void:
 	pass
 	
 	
-func call_autoload_function_by_name(function_name: String) -> void:
-	var callable: = Callable(Main, function_name)
+func call_autoload_function_by_name(_function_name: String, _autoload_name: String = "Main") -> void:
+	var callable
+	if(_autoload_name == "Main"):
+		callable = Callable(Main, _function_name)
+	elif(_autoload_name == "BridgeController"):
+		callable = Callable(BridgeController, _function_name)
 	callable.call()
 	pass

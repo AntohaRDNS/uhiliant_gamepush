@@ -1,6 +1,0 @@
-[gd_resource type="NoiseTexture2D" load_steps=2 format=3 uid="uid://cv86qtjmtfu0o"]
-
-[ext_resource type="FastNoiseLite" uid="uid://bq5d5ropjkkaw" path="res://Screens/ScreenQuizz/Result/appearance/result_noise.tres" id="1_n35hm"]
-
-[resource]
-noise = ExtResource("1_n35hm")

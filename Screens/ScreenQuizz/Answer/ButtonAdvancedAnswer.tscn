@@ -6,16 +6,22 @@
 [ext_resource type="AudioStream" uid="uid://c01swyuk4jupw" path="res://Screens/ScreenQuizz/Answer/audio/button_impact/button_impact_audio_stream_interactive.tres" id="3_knikx"]
 
 [node name="ButtonAdvancedAnswer" instance=ExtResource("1_l4kad")]
-custom_minimum_size = Vector2(125, 125)
-theme_override_font_sizes/font_size = 90
+custom_minimum_size = Vector2(200, 200)
+theme_override_font_sizes/font_size = 150
 toggle_mode = true
 button_group = ExtResource("2_311a7")
 script = ExtResource("2_j6d3l")
 audio_streams_impact = ExtResource("3_knikx")
 
+[node name="audio_stream_player_standart" parent="." index="1"]
+bus = &"SFX"
+playback_type = 2
+
 [node name="audio_stream_player_impact" type="AudioStreamPlayer" parent="." index="2"]
 unique_name_in_owner = true
-volume_db = -15.0
+stream = ExtResource("3_knikx")
+volume_db = -10.0
+bus = &"SFX"
 playback_type = 2
 
 [node name="coins_parent" type="Control" parent="." index="3"]

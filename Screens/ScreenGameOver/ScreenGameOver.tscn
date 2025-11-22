@@ -1,117 +1,54 @@
-[gd_scene load_steps=12 format=3 uid="uid://dsm5s7snki7dw"]
+[gd_scene load_steps=7 format=3 uid="uid://dsm5s7snki7dw"]
 
 [ext_resource type="PackedScene" uid="uid://x7ee3q1wcoid" path="res://Screens/Screen.tscn" id="1_pmxpe"]
 [ext_resource type="Script" uid="uid://cr0lhd048ik3u" path="res://Screens/ScreenGameOver/ScreenGameOver.gd" id="1_xgf5n"]
-[ext_resource type="Script" uid="uid://dwgogbmk0ttp1" path="res://UI/MarginContainerAdvanced.tres.gd" id="2_y6oa5"]
 [ext_resource type="PackedScene" uid="uid://cml61hyp5qrye" path="res://UI/RichTextLabelAdvanced/rich_text_label.tscn" id="3_bloqx"]
-[ext_resource type="Theme" uid="uid://cwpynsfu56myj" path="res://UI/Themes/theme_button_green.tres" id="4_thqfd"]
+[ext_resource type="Theme" uid="uid://cwpynsfu56myj" path="res://UI/Themes/theme_button.tres" id="4_lpkib"]
+[ext_resource type="Script" uid="uid://dwgogbmk0ttp1" path="res://UI/MarginContainerAdvanced.tres.gd" id="5_c4r57"]
 [ext_resource type="PackedScene" uid="uid://cqk8n3lae8iw0" path="res://UI/Button/ButtonAdvancedBig.tscn" id="5_lpkib"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lpkib"]
-bg_color = Color(0.659732, 4.13924e-06, 0.228043, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0, 0, 0, 0.172549)
-shadow_size = 5
-anti_aliasing_size = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nonve"]
-bg_color = Color(0.5, 0, 0.166667, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0, 0, 0, 0.172549)
-shadow_size = 5
-anti_aliasing_size = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_273dk"]
-bg_color = Color(0.45, 0, 0.15, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0, 0, 0, 0.172549)
-shadow_size = 5
-anti_aliasing_size = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ps42n"]
-bg_color = Color(0.53, 0, 0.176667, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0, 0, 0, 0.172549)
-shadow_size = 5
-anti_aliasing_size = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0lygr"]
-bg_color = Color(0.45, 0, 0.15, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0, 0, 0, 0.172549)
-shadow_size = 5
-anti_aliasing_size = 2.0
-
 [node name="ScreenGameOver" instance=ExtResource("1_pmxpe")]
+offset_top = 0.0
+offset_bottom = 0.0
 script = ExtResource("1_xgf5n")
 
-[node name="timer" type="Timer" parent="MarginContainerAdvanced" index="0"]
+[node name="MarginContainerAdvanced_CenterContainer#VBoxContainer" type="VBoxContainer" parent="CenterContainer" index="0"]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 2
+alignment = 1
+
+[node name="Label" parent="CenterContainer/MarginContainerAdvanced_CenterContainer#VBoxContainer" index="0" instance=ExtResource("3_bloqx")]
 unique_name_in_owner = true
-
-[node name="MarginContainerAdvanced2#CenterContainer" type="CenterContainer" parent="MarginContainerAdvanced" index="1"]
 layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer" index="0"]
-layout_mode = 2
-
-[node name="label" parent="MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer" index="0" instance=ExtResource("3_bloqx")]
-unique_name_in_owner = true
-clip_contents = false
-custom_minimum_size = Vector2(500, 100)
-layout_mode = 2
-size_flags_horizontal = 4
 size_flags_vertical = 1
-theme = ExtResource("4_thqfd")
-theme_override_font_sizes/normal_font_size = 60
-bbcode_enabled = true
-text = "LABEL_GAME_OVER"
+mouse_filter = 1
+theme = ExtResource("4_lpkib")
+text = "ИГРА ОКОНЧЕНА"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="button_continue" parent="MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer" index="1" instance=ExtResource("5_lpkib")]
-custom_minimum_size = Vector2(800, 150)
+[node name="show_reward_and_continue_game" parent="CenterContainer/MarginContainerAdvanced_CenterContainer#VBoxContainer" index="1" instance=ExtResource("5_lpkib")]
+custom_minimum_size = Vector2(840, 175)
 layout_mode = 2
-disabled = false
-text = "BUTTON_LOOK_ADD_AND_CONTINUE"
+text = "ПОСМОТРЕТЬ РЕКЛАМУ
+И ПРОДОЛЖИТЬ ИГРУ"
 
-[node name="MarginContainerAdvanced" type="MarginContainer" parent="MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer" index="2"]
+[node name="MarginContainerAdvanced" type="MarginContainer" parent="CenterContainer/MarginContainerAdvanced_CenterContainer#VBoxContainer" index="2"]
 layout_mode = 2
 theme_override_constants/margin_left = 0
-theme_override_constants/margin_top = 10
+theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
-theme_override_constants/margin_bottom = 0
-script = ExtResource("2_y6oa5")
+theme_override_constants/margin_bottom = 20
+script = ExtResource("5_c4r57")
 margin_right = 0
 margin_left = 0
-margin_top = 10
-margin_bottom = 0
+margin_top = 0
+margin_bottom = 20
 metadata/_custom_type_script = "uid://dwgogbmk0ttp1"
 
-[node name="button_reset" parent="MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer" index="3" instance=ExtResource("5_lpkib")]
-custom_minimum_size = Vector2(800, 50)
+[node name="reset_game_button" parent="CenterContainer/MarginContainerAdvanced_CenterContainer#VBoxContainer" index="3" instance=ExtResource("5_lpkib")]
 layout_mode = 2
-theme_override_styles/focus = SubResource("StyleBoxFlat_lpkib")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_nonve")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_273dk")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ps42n")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_0lygr")
-theme_override_styles/normal = SubResource("StyleBoxFlat_lpkib")
-disabled = false
-text = "BUTTON_START_AGAIN"
+text = "НАЧАТЬ ЗАНОВО"
 
-[connection signal="pressed" from="MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_continue" to="MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_continue" method="call_autoload_function_by_name" binds= ["continue_game"]]
-[connection signal="pressed" from="MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_reset" to="MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_reset" method="call_autoload_function_by_name" binds= ["reset_game"]]
+[connection signal="pressed" from="CenterContainer/MarginContainerAdvanced_CenterContainer#VBoxContainer/show_reward_and_continue_game" to="CenterContainer/MarginContainerAdvanced_CenterContainer#VBoxContainer/show_reward_and_continue_game" method="call_autoload_function_by_name" binds= ["show_reward"]]
+[connection signal="pressed" from="CenterContainer/MarginContainerAdvanced_CenterContainer#VBoxContainer/reset_game_button" to="CenterContainer/MarginContainerAdvanced_CenterContainer#VBoxContainer/reset_game_button" method="call_autoload_function_by_name" binds= ["reset_game"]]

@@ -1,12 +1,9 @@
-[gd_resource type="AudioStreamRandomizer" load_steps=4 format=3 uid="uid://b4rt2eqt0c1s2"]
+[gd_resource type="AudioStreamRandomizer" load_steps=2 format=3 uid="uid://b4rt2eqt0c1s2"]
 
-[ext_resource type="AudioStream" uid="uid://c68y733p3eajt" path="res://UI/Button/audio/button_hover/button_hover_1.ogg" id="1_jhxwu"]
-[ext_resource type="AudioStream" uid="uid://viy4ibhi1n4n" path="res://UI/Button/audio/button_hover/button_hover_2.ogg" id="2_4r4go"]
-[ext_resource type="AudioStream" uid="uid://56k04xy0js1" path="res://UI/Button/audio/button_hover/button_hover_3.ogg" id="3_pik1w"]
+[ext_resource type="AudioStream" uid="uid://dl2sblflvsjq3" path="res://UI/Button/audio/button_hover/button_hover.mp3" id="1_6w8v7"]
 
 [resource]
 playback_mode = 1
-streams_count = 3
-stream_0/stream = ExtResource("1_jhxwu")
-stream_1/stream = ExtResource("2_4r4go")
-stream_2/stream = ExtResource("3_pik1w")
+random_pitch = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("1_6w8v7")

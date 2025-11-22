@@ -2,7 +2,7 @@ class_name Screen
 extends Control
 static var class_name_: String = "Screen"
 
-
+@onready var timer: Timer = %Timer
 var screen_data: ScreenData
 signal on_screen_complite()
 @onready var audio_stream_player: AudioStreamPlayerAdvanced = %audio_stream_player
@@ -15,10 +15,6 @@ func initialize_screen(_screen_data: ScreenData):
 	screen_data = _screen_data
 	
 	buttons = Helpers.get_all_children_of_type(self, ButtonAdvanced.class_name_)
-	
-	if(screen_data != null and screen_data.audio != null):
-		audio_stream_player.play_advanced(screen_data.audio)
-		pass
 	
 	# initialize buttons
 	for b in buttons:

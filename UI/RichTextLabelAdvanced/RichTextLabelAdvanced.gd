@@ -14,8 +14,6 @@ const TEXT_LENGHT_MAX: int = 800
 
 
 func print_text(_text: String) -> void:
-	timer.start(delay)
-	await timer.timeout
 	
 	audio_source_player.play()
 	

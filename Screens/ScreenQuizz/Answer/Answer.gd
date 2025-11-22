@@ -33,8 +33,6 @@ func on_button_pressed() -> void:
 	# play button sound -------------------------------------------
 	if(answer_data.mood == AnswerData.Mood.NEGATIVE):
 		button.play_negative()
-	elif(answer_data.mood == AnswerData.Mood.NEUTRAL):
-		button.play_neutral()
 	elif(answer_data.mood == AnswerData.Mood.POSITIVE):
 		button.play_positive()
 		

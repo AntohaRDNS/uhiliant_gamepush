@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://c3qaf8oxm3o1k" path="res://UI/Themes/theme_standart_text.tres" id="1_wg5tp"]
 [ext_resource type="Script" uid="uid://c3fkpqn4s50tx" path="res://UI/RichTextLabelAdvanced/RichTextLabelAdvanced.gd" id="2_o045y"]
-[ext_resource type="AudioStream" uid="uid://mas0vpxvn6ty" path="res://UI/RichTextLabelAdvanced/typewriter.ogg" id="3_hwrv4"]
+[ext_resource type="AudioStream" uid="uid://bcdahncsbfaie" path="res://UI/RichTextLabelAdvanced/typewriter.mp3" id="3_hwrv4"]
 
 [node name="RichTextLabelAdvanced" type="RichTextLabel" groups=["screen_listener"]]
 custom_minimum_size = Vector2(1500, 500)
@@ -21,3 +21,5 @@ wait_time = 2.0
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
 stream = ExtResource("3_hwrv4")
+bus = &"SFX"
+playback_type = 2

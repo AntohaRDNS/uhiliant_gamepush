@@ -1,0 +1,62 @@
+[gd_scene load_steps=6 format=3 uid="uid://cxmisicewfip7"]
+
+[ext_resource type="PackedScene" uid="uid://b8fptph1ueqdu" path="res://Screens/ScreenQuizz/Result/Result.tscn" id="1_2fqiq"]
+[ext_resource type="Script" uid="uid://cks6q2risxken" path="res://Screens/ScreenQuizz/Result/ResultNext/ResultNext.gd" id="2_mx105"]
+[ext_resource type="Theme" uid="uid://cwpynsfu56myj" path="res://UI/Themes/theme_button.tres" id="2_xfjki"]
+[ext_resource type="Texture2D" uid="uid://ckxwjshrds7v8" path="res://Screens/ScreenQuizz/Result/ResultNext/next.png" id="3_wyuat"]
+[ext_resource type="PackedScene" uid="uid://o0lk0w3dqiap" path="res://UI/Button/ButtonAdvanced.tscn" id="3_y27xc"]
+
+[node name="ResultNext" instance=ExtResource("1_2fqiq")]
+script = ExtResource("2_mx105")
+
+[node name="AudioStreamPlayer" parent="." index="0"]
+bus = &"SFX"
+
+[node name="Timer" parent="." index="1"]
+wait_time = 0.5
+
+[node name="Button2" parent="offset" index="1" instance=ExtResource("3_y27xc")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(960, 540)
+disabled = false
+action_mode = 0
+text = ""
+
+[node name="NinePatchRect" parent="offset" index="2"]
+self_modulate = Color(1, 1, 1, 0)
+
+[node name="CenterContainer" type="CenterContainer" parent="offset/NinePatchRect" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -50.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Next" type="TextureRect" parent="offset/NinePatchRect/CenterContainer" index="0"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_wyuat")
+
+[node name="Label" type="RichTextLabel" parent="offset/NinePatchRect/CenterContainer/Next" index="0"]
+layout_mode = 0
+offset_left = 16.348633
+offset_top = 123.65149
+offset_right = 213.34863
+offset_bottom = 183.65149
+mouse_filter = 2
+theme = ExtResource("2_xfjki")
+text = "ДАЛЕЕ"
+
+[connection signal="pressed" from="offset/Button2" to="." method="close"]

@@ -1,10 +1,8 @@
-[gd_resource type="AudioStreamRandomizer" load_steps=3 format=3 uid="uid://eu8s4bp4ndfi"]
+[gd_resource type="AudioStreamRandomizer" load_steps=2 format=3 uid="uid://eu8s4bp4ndfi"]
 
-[ext_resource type="AudioStream" uid="uid://cda2qdcmi73vj" path="res://Screens/ScreenQuizz/Result/sound/result_1.ogg" id="1_qswdg"]
-[ext_resource type="AudioStream" uid="uid://bd7saapdk5i2f" path="res://Screens/ScreenQuizz/Result/sound/result_2.ogg" id="2_xmaj6"]
+[ext_resource type="AudioStream" uid="uid://bhq71nkb114t8" path="res://Fader/swipe.mp3" id="1_imusa"]
 
 [resource]
 playback_mode = 1
-streams_count = 2
-stream_0/stream = ExtResource("1_qswdg")
-stream_1/stream = ExtResource("2_xmaj6")
+streams_count = 1
+stream_0/stream = ExtResource("1_imusa")

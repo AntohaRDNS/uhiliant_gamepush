@@ -1,7 +1,7 @@
 [gd_resource type="AudioStreamInteractive" load_steps=3 format=3 uid="uid://deqeu5ynhh3fg"]
 
-[ext_resource type="AudioStream" uid="uid://b82n272enbo4e" path="res://UI/Button/audio/button_click/button_click_start.ogg" id="1_fthyf"]
-[ext_resource type="AudioStream" uid="uid://bfalw4b6k5cxe" path="res://UI/Button/audio/button_click/button_click_end.ogg" id="2_3nnnw"]
+[ext_resource type="AudioStream" uid="uid://f0jn72b067ko" path="res://UI/Button/audio/button_click/button_click_start.mp3" id="1_fthyf"]
+[ext_resource type="AudioStream" uid="uid://8roscn44nde2" path="res://UI/Button/audio/button_click/button_click_end.mp3" id="2_3nnnw"]
 
 [resource]
 clip_count = 2

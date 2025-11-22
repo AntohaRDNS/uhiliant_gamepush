@@ -1,0 +1,78 @@
+[gd_scene load_steps=7 format=3 uid="uid://dywk417cwojxk"]
+
+[ext_resource type="Script" uid="uid://msonkpt3l4bv" path="res://Screens/ScreenQuizz/Character/Character.gd" id="1_5whik"]
+[ext_resource type="AudioStream" uid="uid://v1bgsxrfnfvf" path="res://Screens/ScreenQuizz/Character/audio_stream_randomizer.tres" id="2_wjp8y"]
+[ext_resource type="Texture2D" uid="uid://dc8udhj6fivu3" path="res://Screens/ScreenQuizz/Character/character_background.png" id="3_wmcxi"]
+[ext_resource type="Texture2D" uid="uid://cpa2gnrebkfb2" path="res://Screens/ScreenQuizz/Character/1.png" id="4_r3qqi"]
+[ext_resource type="Theme" uid="uid://cwpynsfu56myj" path="res://UI/Themes/theme_button.tres" id="5_epiif"]
+
+[sub_resource type="Curve" id="Curve_qkd0l"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.20623939, 0.80933297), 0.0, 0.0, 0, 0, Vector2(0.65078163, 1.21771), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[node name="Character" type="Control"]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+mouse_filter = 2
+script = ExtResource("1_5whik")
+curve = SubResource("Curve_qkd0l")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_wjp8y")
+volume_db = -15.0
+bus = &"SFX"
+playback_type = 2
+
+[node name="character_background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.52637
+offset_top = 88.63389
+offset_right = 39.473633
+offset_bottom = 828.6339
+grow_horizontal = 0
+pivot_offset = Vector2(185, 740)
+localize_numeral_system = false
+texture = ExtResource("3_wmcxi")
+expand_mode = 1
+
+[node name="character_image" type="TextureRect" parent="character_background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(128, 512)
+localize_numeral_system = false
+texture = ExtResource("4_r3qqi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="RichTextLabel" parent="character_background"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -0.00012849506
+offset_top = -108.79782
+offset_right = -0.00012207031
+offset_bottom = -58.79782
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(185, 25)
+theme = ExtResource("5_epiif")
+theme_override_colors/default_color = Color(1, 0.9166666, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.827451)
+theme_override_constants/shadow_outline_size = 18
+theme_override_font_sizes/normal_font_size = 40
+text = "LVL 3"
+horizontal_alignment = 1
+vertical_alignment = 1

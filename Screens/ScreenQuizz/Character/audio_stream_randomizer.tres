@@ -1,0 +1,8 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=2 format=3 uid="uid://v1bgsxrfnfvf"]
+
+[ext_resource type="AudioStream" uid="uid://3ehfwrop2j0q" path="res://Screens/ScreenQuizz/Character/level_up.mp3" id="1_poovk"]
+
+[resource]
+random_pitch = 3.0
+streams_count = 1
+stream_0/stream = ExtResource("1_poovk")

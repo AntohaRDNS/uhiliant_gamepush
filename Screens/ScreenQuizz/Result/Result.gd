@@ -8,6 +8,7 @@ signal result_closed(args)
 
 @export var audio_stream_player: AudioStreamPlayer # %onready not work!
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
+@onready var timer: Timer = %Timer
 
 var is_hidden: bool = false
 
@@ -37,3 +38,7 @@ func close() -> void:
 	pass
 
 	
+
+
+func _on_resume_game_button_pressed() -> void:
+	pass # Replace with function body.

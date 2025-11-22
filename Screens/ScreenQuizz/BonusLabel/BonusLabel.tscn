@@ -1,30 +1,16 @@
-[gd_scene load_steps=6 format=3 uid="uid://csq3hrgwccca2"]
+[gd_scene load_steps=3 format=3 uid="uid://csq3hrgwccca2"]
 
-[ext_resource type="Theme" uid="uid://cwpynsfu56myj" path="res://UI/Themes/theme_button_green.tres" id="1_cdjfw"]
+[ext_resource type="Theme" uid="uid://cwpynsfu56myj" path="res://UI/Themes/theme_button.tres" id="1_cdjfw"]
 [ext_resource type="Script" uid="uid://b7hyfft03c1m2" path="res://Screens/ScreenQuizz/BonusLabel/BonusLabel.gd" id="1_twmgj"]
-[ext_resource type="AudioStream" uid="uid://crti6odecxdrn" path="res://Screens/ScreenQuizz/BonusLabel/kass_audio_stream_randomizer.tres" id="2_dbsfn"]
-
-[sub_resource type="Curve" id="Curve_plw7g"]
-_data = [Vector2(0, 0), 0.0, 5.26228, 0, 0, Vector2(0.501188, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8texk"]
-size = Vector2(107, 94)
 
 [node name="BonusLabel" type="HBoxContainer"]
 alignment = 1
 script = ExtResource("1_twmgj")
-curve = SubResource("Curve_plw7g")
-
-[node name="AudioStreamPlayer_" type="AudioStreamPlayer" parent="."]
-unique_name_in_owner = true
-stream = ExtResource("2_dbsfn")
-volume_db = 5.0
-playback_type = 2
 
 [node name="bonus_label_text" type="RichTextLabel" parent="."]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 0
 theme = ExtResource("1_cdjfw")
 text = "LABEL_MONEY"
@@ -33,61 +19,15 @@ scroll_active = false
 autowrap_mode = 2
 shortcut_keys_enabled = false
 
-[node name="targets_pivot" type="Control" parent="."]
-layout_mode = 2
-
-[node name="bonus_label_count" type="RichTextLabel" parent="targets_pivot"]
+[node name="bonus_label_count" type="RichTextLabel" parent="."]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 50)
-layout_mode = 0
-offset_left = 4.0
-offset_right = 304.0
-offset_bottom = 57.0
-pivot_offset = Vector2(30, 30)
+layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 0
 theme = ExtResource("1_cdjfw")
 text = "0 $"
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
 shortcut_keys_enabled = false
-
-[node name="Area2D" type="Area2D" parent="targets_pivot/bonus_label_count"]
-unique_name_in_owner = true
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="targets_pivot/bonus_label_count/Area2D"]
-position = Vector2(10.5, 20.5)
-shape = SubResource("RectangleShape2D_8texk")
-
-[node name="target_good_final" type="Control" parent="targets_pivot"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 38.0
-offset_top = 0.5
-offset_right = 38.0
-offset_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="target_bad_final" type="Control" parent="targets_pivot"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 279.0
-offset_top = 179.5
-offset_right = 279.0
-offset_bottom = 179.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[connection signal="area_entered" from="targets_pivot/bonus_label_count/Area2D" to="." method="on_area_entered"]

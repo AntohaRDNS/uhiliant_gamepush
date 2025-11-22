@@ -1,6 +1,0 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cadvy47exv3ob"]
-
-[ext_resource type="Shader" path="res://ScreenStart/SceenStart.gdshader" id="1_3tk12"]
-
-[resource]
-shader = ExtResource("1_3tk12")

@@ -1,8 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://cjnvrddasbr56"]
+[gd_scene load_steps=3 format=3 uid="uid://cjnvrddasbr56"]
 
-[ext_resource type="AudioStream" uid="uid://8ecv4xpo8bvk" path="res://MusicPlayer/music_idle.ogg" id="1_4wowg"]
+[ext_resource type="AudioStream" uid="uid://e7ngncbnf02r" path="res://MusicPlayer/audio_stream_playlist.tres" id="1_4wowg"]
+[ext_resource type="Script" uid="uid://c3wk7ne6tbc20" path="res://MusicPlayer/MusicPlayer.gd" id="2_bmibt"]
 
 [node name="MusicPlayer" type="AudioStreamPlayer"]
 process_mode = 3
 stream = ExtResource("1_4wowg")
-autoplay = true
+volume_db = -80.0
+bus = &"Music"
+playback_type = 1
+script = ExtResource("2_bmibt")

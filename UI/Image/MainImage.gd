@@ -1,18 +1,16 @@
+@tool
 class_name MainImage
 extends TextureRect
-
-
-@onready var animation_player: AnimationPlayer  = %AnimationPlayer
-var duration: float = 10.0 
 	
 
 func initialize_main_image(_texture: ImageTexture) -> void:
 	texture = _texture
-	animate_image_offset()
 	pass
 	
 
-func animate_image_offset() -> void:
-	animation_player.stop()
-	animation_player.play("offset")
+# execulte on scene reopen
+func _ready() -> void:
+	#if Engine.is_editor_hint():
+	await get_tree().create_timer(1).timeout # wait scene update
+	material.set("shader_parameter/NodeSize", size)
 	pass

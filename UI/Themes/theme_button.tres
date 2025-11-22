@@ -1,0 +1,46 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://cwpynsfu56myj"]
+
+[ext_resource type="FontFile" uid="uid://j0tw27djpdvf" path="res://UI/Themes/SOUTHGHETTO.ttf" id="1_3i5bj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1axvx"]
+bg_color = Color(0, 0.395536, 0.822467, 1)
+border_color = Color(0.0728426, 0.0728427, 0.0728426, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.235294)
+shadow_size = 5
+anti_aliasing_size = 2.0
+
+[resource]
+default_font_size = 60
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.87451, 0.87451, 0.87451, 1)
+Button/colors/font_focus_color = Color(0.87451, 0.87451, 0.87451, 1)
+Button/colors/font_hover_color = Color(0.87451, 0.87451, 0.87451, 1)
+Button/colors/font_hover_pressed_color = Color(0.87451, 0.87451, 0.87451, 1)
+Button/colors/font_outline_color = Color(0.87451, 0.87451, 0.87451, 1)
+Button/colors/font_pressed_color = Color(0.87, 0.87, 0.87, 0.784314)
+Button/colors/icon_disabled_color = Color(0.87451, 0.87451, 0.87451, 1)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(0.572988, 0.572988, 0.572988, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 4
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 70
+Button/fonts/font = ExtResource("1_3i5bj")
+Button/styles/disabled = SubResource("StyleBoxFlat_1axvx")
+Button/styles/focus = SubResource("StyleBoxFlat_1axvx")
+Button/styles/hover = SubResource("StyleBoxFlat_1axvx")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_1axvx")
+Button/styles/normal = SubResource("StyleBoxFlat_1axvx")
+Button/styles/pressed = SubResource("StyleBoxFlat_1axvx")
+RichTextLabel/colors/font_shadow_color = Color(0, 0, 0, 0.470588)
+RichTextLabel/constants/shadow_offset_x = 0
+RichTextLabel/constants/shadow_offset_y = 0
+RichTextLabel/constants/shadow_outline_size = 10

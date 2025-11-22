@@ -3,7 +3,7 @@ extends TextureRect
 static var class_name_: String = "Fader"
 
 
-@export var duration: float = 0.25
+@export var duration: float = 0.05
 
 @onready var tween: Tween
 @export var audio_streams: Array[AudioStreamMP3]
@@ -13,7 +13,7 @@ signal on_full_faded
 var is_on_full_faded_emitted: bool = false
 
 
-var fade_methods:Dictionary[String, Callable] = \
+var fade_methods:Dictionary = \
 {
 	"fade_from_black" : fade_from_black, 
 	"fade_to_black" : fade_to_black,
@@ -21,7 +21,8 @@ var fade_methods:Dictionary[String, Callable] = \
 
 
 func _ready() -> void:
-	visible = true
+	#visible = true
+	_fade(1.0)
 	pass
 	
 

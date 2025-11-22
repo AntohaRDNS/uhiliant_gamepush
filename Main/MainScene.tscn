@@ -1,0 +1,83 @@
+[gd_scene load_steps=11 format=3 uid="uid://bqtytenppgspp"]
+
+[ext_resource type="PackedScene" uid="uid://bxy31esa01hc4" path="res://WebDownloader/WebDownloader.tscn" id="1_c2625"]
+[ext_resource type="PackedScene" uid="uid://3y2kmw22tjxy" path="res://csv/CSVParsertscn.tscn" id="2_ef117"]
+[ext_resource type="PackedScene" uid="uid://dolktc8n1sbxi" path="res://SaveSystem/SaveSystem.tscn" id="3_dngew"]
+[ext_resource type="PackedScene" uid="uid://cjnvrddasbr56" path="res://MusicPlayer/MusicPlayer.tscn" id="4_glwd3"]
+[ext_resource type="PackedScene" uid="uid://dtngn0xhbo6gn" path="res://Background/Background.tscn" id="5_ijq3w"]
+[ext_resource type="PackedScene" uid="uid://c6ldv5ffgphpa" path="res://Screens/ScreenQuizz/ScreenQuizz.tscn" id="6_0py15"]
+[ext_resource type="PackedScene" uid="uid://dsm5s7snki7dw" path="res://Screens/ScreenGameOver/ScreenGameOver.tscn" id="7_clova"]
+[ext_resource type="PackedScene" uid="uid://c6771irvcogqd" path="res://Screens/ScreenEnd/ScreenEnd.tscn" id="8_js5qm"]
+[ext_resource type="PackedScene" uid="uid://di81itgojrm2q" path="res://Fader/Fader.tscn" id="9_itukx"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_c2625"]
+
+[node name="MainScene" type="Control"]
+process_mode = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="WebDownloader" parent="." instance=ExtResource("1_c2625")]
+unique_name_in_owner = true
+
+[node name="CSVParser" parent="." instance=ExtResource("2_ef117")]
+unique_name_in_owner = true
+
+[node name="SaveSystem" parent="." instance=ExtResource("3_dngew")]
+unique_name_in_owner = true
+
+[node name="MusicPlayer" parent="." instance=ExtResource("4_glwd3")]
+unique_name_in_owner = true
+volume_db = 0.0
+playback_type = 2
+
+[node name="Background" parent="." instance=ExtResource("5_ijq3w")]
+layout_mode = 1
+
+[node name="ScreenQuizz" parent="." instance=ExtResource("6_0py15")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="audio_stream_player" parent="ScreenQuizz" index="0"]
+playback_type = 1
+
+[node name="ButtonAdvancedAnswer" parent="ScreenQuizz/CenterContainer/VBoxContainer/TopGroup/VBoxContainer/buttom/A_Answer" index="1"]
+button_group = SubResource("ButtonGroup_c2625")
+
+[node name="ButtonAdvancedAnswer" parent="ScreenQuizz/CenterContainer/VBoxContainer/TopGroup/VBoxContainer/buttom/B_Answer" index="1"]
+button_group = SubResource("ButtonGroup_c2625")
+
+[node name="ScreenGameOver" parent="." instance=ExtResource("7_clova")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="audio_stream_player" parent="ScreenGameOver" index="0"]
+playback_type = 1
+
+[node name="ScreenEnd" parent="." instance=ExtResource("8_js5qm")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="Fader" parent="." instance=ExtResource("9_itukx")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[editable path="Background"]
+[editable path="ScreenQuizz"]
+[editable path="ScreenQuizz/CenterContainer/VBoxContainer/TopGroup/Character"]
+[editable path="ScreenQuizz/CenterContainer/VBoxContainer/TopGroup/VBoxContainer/top/BonusLabel"]
+[editable path="ScreenQuizz/CenterContainer/VBoxContainer/TopGroup/VBoxContainer/buttom/A_Answer"]
+[editable path="ScreenQuizz/CenterContainer/VBoxContainer/TopGroup/VBoxContainer/buttom/A_Answer/ButtonAdvancedAnswer"]
+[editable path="ScreenQuizz/CenterContainer/VBoxContainer/TopGroup/VBoxContainer/buttom/B_Answer"]
+[editable path="ScreenQuizz/CenterContainer/VBoxContainer/TopGroup/VBoxContainer/buttom/B_Answer/ButtonAdvancedAnswer"]
+[editable path="ScreenQuizz/CenterContainer/VBoxContainer/ButtomGroup/progress_bar"]
+[editable path="ScreenQuizz/CenterContainer/Results/ResultNext"]
+[editable path="ScreenGameOver"]
+[editable path="Fader"]
