@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=3 format=3 uid="uid://ceo74hjt2wvwh"]
+
+[ext_resource type="AudioStream" uid="uid://dk04mqjc7o7gd" path="res://Screens/ScreenQuizz/Coin/sound/coin_1.ogg" id="1_jxg7b"]
+[ext_resource type="AudioStream" uid="uid://dfgwd8sp7vodj" path="res://Screens/ScreenQuizz/Coin/sound/coin_2.ogg" id="2_032pr"]
+
+[resource]
+playback_mode = 1
+random_pitch = 1.25
+streams_count = 2
+stream_0/stream = ExtResource("1_jxg7b")
+stream_1/stream = ExtResource("2_032pr")

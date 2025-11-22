@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamInteractive" load_steps=3 format=3 uid="uid://deqeu5ynhh3fg"]
+
+[ext_resource type="AudioStream" uid="uid://b82n272enbo4e" path="res://UI/Button/audio/button_click/button_click_start.ogg" id="1_fthyf"]
+[ext_resource type="AudioStream" uid="uid://bfalw4b6k5cxe" path="res://UI/Button/audio/button_click/button_click_end.ogg" id="2_3nnnw"]
+
+[resource]
+clip_count = 2
+clip_0/name = &"Button Click Start"
+clip_0/stream = ExtResource("1_fthyf")
+clip_0/auto_advance = 0
+clip_1/name = &"Button Click End"
+clip_1/stream = ExtResource("2_3nnnw")
+clip_1/auto_advance = 0

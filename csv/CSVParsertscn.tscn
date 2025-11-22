@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://3y2kmw22tjxy"]
+
+[ext_resource type="Script" uid="uid://6b7nnpaui000" path="res://csv/CSVParser.gd" id="1_ct1uq"]
+[ext_resource type="PackedScene" uid="uid://bxy31esa01hc4" path="res://WebDownloader/WebDownloaderAdvanced.tscn" id="2_r8lx6"]
+
+[node name="CSVParser" type="Node"]
+script = ExtResource("1_ct1uq")
+
+[node name="WebDownloader" parent="." instance=ExtResource("2_r8lx6")]
+unique_name_in_owner = true

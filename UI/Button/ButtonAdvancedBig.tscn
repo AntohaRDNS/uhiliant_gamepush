@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cqk8n3lae8iw0"]
+
+[ext_resource type="PackedScene" uid="uid://o0lk0w3dqiap" path="res://UI/Button/ButtonAdvanced.tscn" id="1_h54ht"]
+
+[node name="ButtonAdvancedBig" instance=ExtResource("1_h54ht")]
+custom_minimum_size = Vector2(600, 100)
+offset_right = 600.0
+pivot_offset = Vector2(300, 50)

@@ -1,0 +1,333 @@
+[gd_scene load_steps=26 format=3 uid="uid://c6ldv5ffgphpa"]
+
+[ext_resource type="PackedScene" uid="uid://x7ee3q1wcoid" path="res://Screens/Screen.tscn" id="1_je2ej"]
+[ext_resource type="Script" uid="uid://dbjqwmvfyusmc" path="res://Screens/ScreenQuizz/ScreenQuizz.gd" id="1_jrrnm"]
+[ext_resource type="Script" uid="uid://dwgogbmk0ttp1" path="res://UI/MarginContainerAdvanced.tres.gd" id="2_gyqti"]
+[ext_resource type="AudioStream" uid="uid://dhs4w7gr1i0kd" path="res://Screens/ScreenQuizz/Result/ResultQuizz/sound/bad.ogg" id="3_2kep8"]
+[ext_resource type="PackedScene" uid="uid://dk1uw7rfs0x7l" path="res://UI/Image/Image.tscn" id="3_u0gjv"]
+[ext_resource type="AudioStream" uid="uid://dc6ik51o22xja" path="res://Screens/ScreenQuizz/Result/ResultQuizz/sound/neutral.ogg" id="4_2r6s4"]
+[ext_resource type="PackedScene" uid="uid://cml61hyp5qrye" path="res://UI/RichTextLabelAdvanced/rich_text_label.tscn" id="4_fp0dj"]
+[ext_resource type="AudioStream" uid="uid://dbgm3x6p6f7au" path="res://Screens/ScreenQuizz/Result/ResultQuizz/sound/good_audio_stream_randomizer.tres" id="5_2kep8"]
+[ext_resource type="PackedScene" uid="uid://csq3hrgwccca2" path="res://Screens/ScreenQuizz/BonusLabel/BonusLabel.tscn" id="5_gbojs"]
+[ext_resource type="PackedScene" uid="uid://br14n8a0vdh0f" path="res://Screens/ScreenQuizz/Answer/Answer.tscn" id="6_qw712"]
+[ext_resource type="PackedScene" uid="uid://o0lk0w3dqiap" path="res://UI/Button/ButtonAdvanced.tscn" id="7_meubt"]
+[ext_resource type="Texture2D" uid="uid://dvhth4fxmnhgw" path="res://Screens/ScreenQuizz/ButtonsGame/reset_sign_v002.png" id="8_wd0k7"]
+[ext_resource type="Script" uid="uid://ddsr2yg8rgp1l" path="res://Screens/ScreenQuizz/Coin/CoinInstancer.gd" id="9_mg1rp"]
+[ext_resource type="Texture2D" uid="uid://b8gf3qk2a00h6" path="res://Screens/ScreenQuizz/ButtonsGame/toggle_sound_sign.png" id="9_qqvuy"]
+[ext_resource type="Script" uid="uid://cgxjmigk0eca1" path="res://Screens/ScreenQuizz/CoinBonus/CoinsBounsInstancer.gd" id="10_hiq3h"]
+[ext_resource type="PackedScene" uid="uid://dq0jxgsi78v81" path="res://Screens/ScreenQuizz/Coin/Coin.tscn" id="10_hl7uu"]
+[ext_resource type="PackedScene" uid="uid://clvxkhqmkgqia" path="res://Screens/ScreenQuizz/CoinBonus/CoinBonus.tscn" id="11_yvk0k"]
+[ext_resource type="PackedScene" uid="uid://dkhp622avggc4" path="res://Screens/ScreenQuizz/ProgressBarAdvanced/ProgressBarAdvanced.tscn" id="12_kiiml"]
+[ext_resource type="ButtonGroup" uid="uid://cbiyu5xtqra26" path="res://UI/Button/button_group_answer.tres" id="16_aeoav"]
+[ext_resource type="PackedScene" uid="uid://dun7ofgt3h8jg" path="res://Screens/ScreenQuizz/Result/ResultQuizz/ResultQuizz.tscn" id="18_jl25p"]
+[ext_resource type="PackedScene" uid="uid://nnb3y6dkj1wu" path="res://Screens/ScreenQuizz/Result/ResultReset/ResultReset.tscn" id="19_hkqd4"]
+[ext_resource type="PackedScene" uid="uid://dobmqyl7ivnxe" path="res://Screens/ScreenQuizz/Result/ResultAdd/ResultAdd.tscn" id="20_nikfr"]
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_3be01"]
+clip_count = 3
+clip_0/name = &"bad"
+clip_0/stream = ExtResource("3_2kep8")
+clip_0/auto_advance = 0
+clip_1/name = &"neutral"
+clip_1/stream = ExtResource("4_2r6s4")
+clip_1/auto_advance = 0
+clip_2/name = &"good"
+clip_2/stream = ExtResource("5_2kep8")
+clip_2/auto_advance = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aeoav"]
+bg_color = Color(0, 0.5, 0.416667, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.172549)
+shadow_size = 5
+anti_aliasing_size = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqvuy"]
+bg_color = Color(0, 0.5, 0.416667, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.172549)
+shadow_size = 5
+anti_aliasing_size = 2.0
+
+[node name="ScreenQuizz" instance=ExtResource("1_je2ej")]
+script = ExtResource("1_jrrnm")
+
+[node name="audio_stream_player" parent="." index="0"]
+stream = SubResource("AudioStreamInteractive_3be01")
+
+[node name="MarginContainerAdvanced" parent="." index="1"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -870.0
+offset_top = -506.5
+offset_right = 870.0
+offset_bottom = 506.5
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainerAdvanced" index="0"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainerAdvanced/CenterContainer" index="0"]
+custom_minimum_size = Vector2(1700, 900)
+layout_mode = 2
+alignment = 1
+
+[node name="TopGroup" type="MarginContainer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer" index="0"]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 20
+script = ExtResource("2_gyqti")
+margin_right = 0
+margin_left = 0
+margin_top = 0
+margin_bottom = 20
+metadata/_custom_type_script = "uid://dwgogbmk0ttp1"
+
+[node name="Image" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup" index="0" instance=ExtResource("3_u0gjv")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="horizontal_aligment" type="HBoxContainer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup" index="1"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="filler" type="Control" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/horizontal_aligment" index="0"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BonusLabel" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/horizontal_aligment" index="1" instance=ExtResource("5_gbojs")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="filler2" type="Control" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/horizontal_aligment" index="2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="add_money" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/horizontal_aligment" index="3" instance=ExtResource("7_meubt")]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 45
+text = "+$"
+
+[node name="reset_game" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/horizontal_aligment" index="4" instance=ExtResource("7_meubt")]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_horizontal = 8
+text = ""
+icon = ExtResource("8_wd0k7")
+
+[node name="toogle_sound" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/horizontal_aligment" index="5" instance=ExtResource("7_meubt")]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_styles/pressed = SubResource("StyleBoxFlat_aeoav")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_qqvuy")
+text = ""
+icon = ExtResource("9_qqvuy")
+
+[node name="MarginContainerAdvanced" type="MarginContainer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup" index="2"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 300
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("2_gyqti")
+margin_right = 20
+margin_left = 20
+margin_top = 300
+margin_bottom = 20
+metadata/_custom_type_script = "uid://dwgogbmk0ttp1"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/MarginContainerAdvanced" index="0"]
+layout_mode = 2
+
+[node name="description" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/MarginContainerAdvanced/VBoxContainer" index="0" instance=ExtResource("4_fp0dj")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_vertical = 1
+mouse_filter = 1
+text = "DESCRIPTION"
+delay = 1.0
+
+[node name="question" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/MarginContainerAdvanced/VBoxContainer" index="1" instance=ExtResource("4_fp0dj")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+mouse_filter = 1
+text = "adsfasdfadsfadsfadsfadfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfas
+asdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasf
+asdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdf
+asdfasdfasdfasdfasdf"
+delay = 2.0
+
+[node name="MiddleGroup" type="MarginContainer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer" index="1"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 20
+script = ExtResource("2_gyqti")
+margin_right = 0
+margin_left = 0
+margin_top = 0
+margin_bottom = 20
+metadata/_custom_type_script = "uid://dwgogbmk0ttp1"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup" index="0"]
+layout_mode = 2
+
+[node name="CoinsInstancer" type="Control" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+script = ExtResource("9_mg1rp")
+coin_scene = ExtResource("10_hl7uu")
+
+[node name="CoinsBonusInstancer" type="Control" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer" index="1"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+script = ExtResource("10_hiq3h")
+coin_bonus_scene = ExtResource("11_yvk0k")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer" index="2"]
+layout_mode = 2
+
+[node name="A_Answer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer" index="0" instance=ExtResource("6_qw712")]
+layout_mode = 2
+
+[node name="ButtonAdvancedAnswer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer/A_Answer" index="1"]
+button_group = ExtResource("16_aeoav")
+
+[node name="B_Answer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer" index="1" instance=ExtResource("6_qw712")]
+layout_mode = 2
+
+[node name="ButtonAdvancedAnswer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer/B_Answer" index="1"]
+button_group = ExtResource("16_aeoav")
+text = "B"
+
+[node name="MarginContainerAdvanced2" type="MarginContainer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer" index="3"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 10
+script = ExtResource("2_gyqti")
+margin_right = 0
+margin_left = 0
+margin_top = 0
+margin_bottom = 10
+metadata/_custom_type_script = "uid://dwgogbmk0ttp1"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer" index="4"]
+layout_mode = 2
+alignment = 1
+
+[node name="C_Answer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer2" index="0" instance=ExtResource("6_qw712")]
+layout_mode = 2
+
+[node name="ButtonAdvancedAnswer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer2/C_Answer" index="1"]
+button_group = ExtResource("16_aeoav")
+text = "C"
+
+[node name="D_Answer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer2" index="1" instance=ExtResource("6_qw712")]
+layout_mode = 2
+
+[node name="ButtonAdvancedAnswer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer2/D_Answer" index="1"]
+button_group = ExtResource("16_aeoav")
+text = "D"
+
+[node name="MarginContainerAdvanced" type="MarginContainer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer" index="5"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 20
+script = ExtResource("2_gyqti")
+margin_right = 0
+margin_left = 0
+margin_top = 0
+margin_bottom = 20
+metadata/_custom_type_script = "uid://dwgogbmk0ttp1"
+
+[node name="ButtomGroup" type="MarginContainer" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer" index="2"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+script = ExtResource("2_gyqti")
+margin_right = 0
+margin_left = 0
+margin_top = 0
+margin_bottom = 0
+metadata/_custom_type_script = "uid://dwgogbmk0ttp1"
+
+[node name="progress_bar" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/ButtomGroup" index="0" instance=ExtResource("12_kiiml")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+
+[node name="background" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/ButtomGroup/progress_bar" index="0"]
+anchors_preset = 15
+anchor_bottom = 1.0
+offset_bottom = 0.0
+grow_vertical = 2
+expand_mode = 5
+
+[node name="progress_bar" parent="MarginContainerAdvanced/CenterContainer/VBoxContainer/ButtomGroup/progress_bar/background" index="0"]
+anchors_preset = 15
+anchor_bottom = 1.0
+offset_bottom = 0.0
+grow_vertical = 2
+value = 0.0
+
+[node name="Results" type="Control" parent="MarginContainerAdvanced" index="1"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ResultQuizz" parent="MarginContainerAdvanced/Results" index="0" instance=ExtResource("18_jl25p")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="ResultAdd" parent="MarginContainerAdvanced/Results" index="1" instance=ExtResource("20_nikfr")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="ResultReset" parent="MarginContainerAdvanced/Results" index="2" instance=ExtResource("19_hkqd4")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[connection signal="pressed" from="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/horizontal_aligment/add_money" to="MarginContainerAdvanced/Results/ResultAdd" method="initialize_and_show"]
+[connection signal="pressed" from="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/horizontal_aligment/reset_game" to="MarginContainerAdvanced/Results/ResultReset" method="initialize_and_show"]
+[connection signal="pressed" from="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/horizontal_aligment/toogle_sound" to="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/horizontal_aligment/toogle_sound" method="call_autoload_function_by_name" binds= ["toggle_sound"]]
+
+[editable path="MarginContainerAdvanced/CenterContainer/VBoxContainer/TopGroup/horizontal_aligment/BonusLabel"]
+[editable path="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer/A_Answer"]
+[editable path="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer/A_Answer/ButtonAdvancedAnswer"]
+[editable path="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer/B_Answer"]
+[editable path="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer/B_Answer/ButtonAdvancedAnswer"]
+[editable path="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer2/C_Answer"]
+[editable path="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer2/C_Answer/ButtonAdvancedAnswer"]
+[editable path="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer2/D_Answer"]
+[editable path="MarginContainerAdvanced/CenterContainer/VBoxContainer/MiddleGroup/VBoxContainer/HBoxContainer2/D_Answer/ButtonAdvancedAnswer"]
+[editable path="MarginContainerAdvanced/CenterContainer/VBoxContainer/ButtomGroup/progress_bar"]

@@ -1,0 +1,10 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=3 format=3 uid="uid://uu78sij8eh2r"]
+
+[ext_resource type="AudioStream" uid="uid://bcwc6npeqx2in" path="res://Fader/swipe_1.ogg" id="1_kmhi1"]
+[ext_resource type="AudioStream" uid="uid://cib8mgv1mbg6v" path="res://Fader/swipe_2.ogg" id="2_18a4g"]
+
+[resource]
+random_volume_offset_db = 5.0
+streams_count = 2
+stream_0/stream = ExtResource("1_kmhi1")
+stream_1/stream = ExtResource("2_18a4g")

@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://dk1uw7rfs0x7l"]
+
+[ext_resource type="Material" uid="uid://cxumjsblfg0po" path="res://UI/Image/Image.tres" id="1_aqy0f"]
+[ext_resource type="Texture2D" uid="uid://xybkf8uuk1rj" path="res://Screens/ScreenStart/fire.jpg" id="2_wt8sq"]
+[ext_resource type="Script" uid="uid://s383cxpi8t63" path="res://UI/Image/MainImage.gd" id="3_4ngw5"]
+[ext_resource type="Animation" uid="uid://cj6rhwkbs7cpf" path="res://UI/Image/default.anim" id="5_niqvt"]
+[ext_resource type="Animation" uid="uid://cja1v57ubr65v" path="res://UI/Image/offset.anim" id="6_8ot33"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ine8s"]
+_data = {
+&"default": ExtResource("5_niqvt"),
+&"offset": ExtResource("6_8ot33")
+}
+
+[node name="Image" type="TextureRect"]
+material = ExtResource("1_aqy0f")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.8, 2.8)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("2_wt8sq")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("3_4ngw5")
+metadata/_edit_group_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_ine8s")
+}
+autoplay = "default"

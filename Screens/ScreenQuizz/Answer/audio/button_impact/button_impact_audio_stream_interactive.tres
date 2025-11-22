@@ -1,0 +1,17 @@
+[gd_resource type="AudioStreamInteractive" load_steps=3 format=3 uid="uid://c01swyuk4jupw"]
+
+[ext_resource type="AudioStream" uid="uid://le8wnsvspm12" path="res://Screens/ScreenQuizz/Answer/audio/button_impact/button_impact_negative.ogg" id="1_dfa8q"]
+[ext_resource type="AudioStream" uid="uid://cxd1qcvbjvdbn" path="res://Screens/ScreenQuizz/Answer/audio/button_impact/button_impact_positive.ogg" id="2_2siax"]
+
+[resource]
+clip_count = 3
+clip_0/name = &"Button Impact Negative"
+clip_0/stream = ExtResource("1_dfa8q")
+clip_0/auto_advance = 0
+clip_1/name = &"Button Impact Positive"
+clip_1/stream = ExtResource("2_2siax")
+clip_1/auto_advance = 0
+clip_2/name = &"Button Impact Positive"
+clip_2/stream = ExtResource("2_2siax")
+clip_2/auto_advance = 0
+initial_clip = 1

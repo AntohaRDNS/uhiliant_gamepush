@@ -1,0 +1,21 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://bonsog5uesm4e"]
+
+[ext_resource type="FontFile" uid="uid://ysxc1l8q23t2" path="res://UI/Themes/Fonts/Bartina Bold.ttf" id="1_igrsn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y01wn"]
+draw_center = false
+
+[resource]
+default_font = ExtResource("1_igrsn")
+default_font_size = 40
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 1)
+Label/constants/line_spacing = 5
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 0
+Label/constants/shadow_outline_size = 20
+Label/font_sizes/font_size = 250
+Label/fonts/font = ExtResource("1_igrsn")
+Label/styles/normal = SubResource("StyleBoxTexture_y01wn")

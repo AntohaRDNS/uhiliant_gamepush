@@ -1,0 +1,91 @@
+[gd_scene load_steps=9 format=3 uid="uid://ctkv5p2sxv36k"]
+
+[ext_resource type="PackedScene" uid="uid://x7ee3q1wcoid" path="res://Screens/Screen.tscn" id="1_1udt8"]
+[ext_resource type="Script" uid="uid://bfyv0qishym1r" path="res://Screens/ScreenStart/ScreenStart.gd" id="2_v640d"]
+[ext_resource type="Theme" uid="uid://domw7qtmnad5p" path="res://UI/Themes/theme_logo_shadow.tres" id="4_2mgqy"]
+[ext_resource type="Theme" uid="uid://bonsog5uesm4e" path="res://UI/Themes/theme_logo_texture.tres" id="5_jr8xs"]
+[ext_resource type="Material" uid="uid://cut3wh7kbqlyj" path="res://Screens/ScreenStart/logo.material" id="5_wnfyf"]
+[ext_resource type="Theme" uid="uid://cwpynsfu56myj" path="res://UI/Themes/theme_button_green.tres" id="6_f1f6a"]
+[ext_resource type="Script" uid="uid://dwgogbmk0ttp1" path="res://UI/MarginContainerAdvanced.tres.gd" id="7_7s5vf"]
+[ext_resource type="PackedScene" uid="uid://cqk8n3lae8iw0" path="res://UI/Button/ButtonAdvancedBig.tscn" id="8_wnfyf"]
+
+[node name="ScreenStart" instance=ExtResource("1_1udt8")]
+script = ExtResource("2_v640d")
+
+[node name="CenterContainer" type="Control" parent="MarginContainerAdvanced" index="0"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainerAdvanced/CenterContainer" index="0"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -418.0
+offset_top = -313.5
+offset_right = 418.0
+offset_bottom = 313.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="logo_shadow" type="Label" parent="MarginContainerAdvanced/CenterContainer/VBox" index="0"]
+clip_children = 2
+texture_repeat = 2
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("4_2mgqy")
+text = "LOGO_1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="logo_texture" type="Label" parent="MarginContainerAdvanced/CenterContainer/VBox/logo_shadow" index="0"]
+clip_children = 2
+texture_repeat = 2
+material = ExtResource("5_wnfyf")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme = ExtResource("5_jr8xs")
+text = "LOGO_1"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="logo_2" type="RichTextLabel" parent="MarginContainerAdvanced/CenterContainer/VBox" index="1"]
+clip_contents = false
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+theme = ExtResource("6_f1f6a")
+theme_override_font_sizes/bold_italics_font_size = 0
+theme_override_font_sizes/normal_font_size = 70
+text = "LOGO_2"
+scroll_active = false
+shortcut_keys_enabled = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainerAdvanced2" type="MarginContainer" parent="MarginContainerAdvanced/CenterContainer/VBox" index="2"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+script = ExtResource("7_7s5vf")
+margin_right = 0
+margin_left = 0
+margin_bottom = 0
+metadata/_custom_type_script = "uid://dwgogbmk0ttp1"
+
+[node name="ButtonAdvancedBig" parent="MarginContainerAdvanced/CenterContainer/VBox" index="3" instance=ExtResource("8_wnfyf")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "BUTTON_START"
+
+[connection signal="pressed" from="MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig" to="." method="_screen_complite"]
+
+[editable path="MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig"]

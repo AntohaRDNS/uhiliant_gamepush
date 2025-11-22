@@ -1,0 +1,267 @@
+[gd_scene load_steps=22 format=3 uid="uid://bqtytenppgspp"]
+
+[ext_resource type="PackedScene" uid="uid://3y2kmw22tjxy" path="res://csv/CSVParsertscn.tscn" id="2_pgb82"]
+[ext_resource type="PackedScene" uid="uid://dolktc8n1sbxi" path="res://SaveSystem/SaveSystem.tscn" id="4_jvtga"]
+[ext_resource type="PackedScene" uid="uid://dtngn0xhbo6gn" path="res://Background/Background.tscn" id="5_7d0jx"]
+[ext_resource type="PackedScene" uid="uid://cjnvrddasbr56" path="res://MusicPlayer/MusicPlayer.tscn" id="5_jvtga"]
+[ext_resource type="PackedScene" uid="uid://ctkv5p2sxv36k" path="res://Screens/ScreenStart/ScreenStart.tscn" id="6_ct34a"]
+[ext_resource type="Script" uid="uid://cfp1lg54s27te" path="res://Audio/AudioStreamPlayerAdvanced.gd" id="6_hg0g1"]
+[ext_resource type="PackedScene" uid="uid://dsm5s7snki7dw" path="res://Screens/ScreenGameOver/ScreenGameOver.tscn" id="7_simyu"]
+[ext_resource type="Script" uid="uid://dwgogbmk0ttp1" path="res://UI/MarginContainerAdvanced.tres.gd" id="7_xytvp"]
+[ext_resource type="PackedScene" uid="uid://cmj0sil0u3e8m" path="res://Screens/ScreenEnd/ScreenEnd.tscn" id="8_dddqh"]
+[ext_resource type="Theme" uid="uid://cwpynsfu56myj" path="res://UI/Themes/theme_button_green.tres" id="8_gs50d"]
+[ext_resource type="PackedScene" uid="uid://fsvlrlsb4onr" path="res://Screens/ScreenInfo/ScreenInfo.tscn" id="8_iv10h"]
+[ext_resource type="Script" uid="uid://cc6hkluafxy7i" path="res://UI/Button/ButtonAdvanced.gd" id="9_gs50d"]
+[ext_resource type="PackedScene" uid="uid://okhtiewdinv2" path="res://Screens/ScreenInfo/ScreenInfoButton.tscn" id="9_hg0g1"]
+[ext_resource type="Animation" uid="uid://dn6k0g2rsjaqf" path="res://UI/Button/animations/default.anim" id="10_6h56c"]
+[ext_resource type="PackedScene" uid="uid://c6ldv5ffgphpa" path="res://Screens/ScreenQuizz/ScreenQuizz.tscn" id="10_xytvp"]
+[ext_resource type="Animation" uid="uid://clysyg0xan7fx" path="res://UI/Button/animations/hover.anim" id="11_aof14"]
+[ext_resource type="PackedScene" uid="uid://di81itgojrm2q" path="res://Fader/Fader.tscn" id="11_gs50d"]
+[ext_resource type="Animation" uid="uid://q8nkuchs640w" path="res://UI/Button/animations/pressed.anim" id="12_uvl74"]
+[ext_resource type="Animation" uid="uid://sym6af38w47n" path="res://UI/Button/animations/unhover.anim" id="13_wgmy4"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x41xf"]
+_data = {
+&"default": ExtResource("10_6h56c"),
+&"hover": ExtResource("11_aof14"),
+&"pressed": ExtResource("12_uvl74"),
+&"unhover": ExtResource("13_wgmy4")
+}
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_jvtga"]
+
+[node name="Base" type="Control"]
+process_mode = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="SaveSystem" parent="." instance=ExtResource("4_jvtga")]
+unique_name_in_owner = true
+
+[node name="CSVParser" parent="." instance=ExtResource("2_pgb82")]
+unique_name_in_owner = true
+
+[node name="MusicPlayer" parent="." instance=ExtResource("5_jvtga")]
+unique_name_in_owner = true
+
+[node name="Background" parent="." instance=ExtResource("5_7d0jx")]
+layout_mode = 1
+
+[node name="ScreenStart" parent="." instance=ExtResource("6_ct34a")]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="audio_stream_player" parent="ScreenStart" index="0"]
+unique_name_in_owner = true
+script = ExtResource("6_hg0g1")
+
+[node name="MarginContainerAdvanced" parent="ScreenStart" index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 70
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_right = 70
+theme_override_constants/margin_bottom = 70
+script = ExtResource("7_xytvp")
+margin_right = 70
+margin_left = 70
+margin_top = 70
+margin_bottom = 70
+metadata/_custom_type_script = "uid://dwgogbmk0ttp1"
+
+[node name="ButtonAdvancedBig" parent="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox" index="3"]
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("8_gs50d")
+disabled = true
+script = ExtResource("9_gs50d")
+metadata/_custom_type_script = "uid://cc6hkluafxy7i"
+
+[node name="AnimationPlayer" parent="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig" index="0"]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_x41xf")
+}
+
+[node name="audio_stream_player_standart" parent="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig" index="1"]
+unique_name_in_owner = true
+volume_db = 5.0
+
+[node name="ScreenEnd" parent="." instance=ExtResource("8_dddqh")]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ScreenGameOver" parent="." instance=ExtResource("7_simyu")]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="audio_stream_player" parent="ScreenGameOver" index="0"]
+unique_name_in_owner = true
+script = ExtResource("6_hg0g1")
+
+[node name="MarginContainerAdvanced" parent="ScreenGameOver" index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 70
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_right = 70
+theme_override_constants/margin_bottom = 70
+script = ExtResource("7_xytvp")
+margin_right = 70
+margin_left = 70
+margin_top = 70
+margin_bottom = 70
+metadata/_custom_type_script = "uid://dwgogbmk0ttp1"
+
+[node name="button_continue" parent="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer" index="1"]
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("8_gs50d")
+script = ExtResource("9_gs50d")
+metadata/_custom_type_script = "uid://cc6hkluafxy7i"
+
+[node name="button_reset" parent="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer" index="3"]
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("8_gs50d")
+button_group = SubResource("ButtonGroup_jvtga")
+script = ExtResource("9_gs50d")
+metadata/_custom_type_script = "uid://cc6hkluafxy7i"
+
+[node name="ScreenInfo" parent="." instance=ExtResource("8_iv10h")]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="audio_stream_player" parent="ScreenInfo" index="0"]
+unique_name_in_owner = true
+script = ExtResource("6_hg0g1")
+
+[node name="MarginContainerAdvanced" parent="ScreenInfo" index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 70
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_right = 70
+theme_override_constants/margin_bottom = 70
+script = ExtResource("7_xytvp")
+margin_right = 70
+margin_left = 70
+margin_top = 70
+margin_bottom = 70
+metadata/_custom_type_script = "uid://dwgogbmk0ttp1"
+
+[node name="ScreenInfoButton" parent="." instance=ExtResource("9_hg0g1")]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ScreenQuizz" parent="." instance=ExtResource("10_xytvp")]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Fader" parent="." instance=ExtResource("11_gs50d")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[connection signal="button_down" from="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig" to="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig" method="on_button_down"]
+[connection signal="button_up" from="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig" to="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig" method="on_button_up"]
+[connection signal="mouse_entered" from="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig" to="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig" method="on_button_hover"]
+[connection signal="mouse_exited" from="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig" to="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig" method="on_button_unhover"]
+[connection signal="pressed" from="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig" to="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig" method="on_button_pressed"]
+[connection signal="button_down" from="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_continue" to="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_continue" method="on_button_down"]
+[connection signal="button_up" from="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_continue" to="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_continue" method="on_button_up"]
+[connection signal="mouse_entered" from="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_continue" to="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_continue" method="on_button_hover"]
+[connection signal="mouse_exited" from="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_continue" to="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_continue" method="on_button_unhover"]
+[connection signal="pressed" from="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_continue" to="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_continue" method="on_button_pressed"]
+[connection signal="button_down" from="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_reset" to="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_reset" method="on_button_down"]
+[connection signal="button_up" from="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_reset" to="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_reset" method="on_button_up"]
+[connection signal="mouse_entered" from="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_reset" to="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_reset" method="on_button_hover"]
+[connection signal="mouse_exited" from="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_reset" to="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_reset" method="on_button_unhover"]
+[connection signal="pressed" from="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_reset" to="ScreenGameOver/MarginContainerAdvanced/MarginContainerAdvanced2#CenterContainer/VBoxContainer/button_reset" method="on_button_pressed"]
+
+[editable path="Background"]
+[editable path="ScreenStart"]
+[editable path="ScreenStart/MarginContainerAdvanced/CenterContainer/VBox/ButtonAdvancedBig"]
+[editable path="ScreenGameOver"]
+[editable path="ScreenInfo"]
+[editable path="Fader"]

@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://b45lvxoih1bwe"]
+
+[ext_resource type="PackedScene" uid="uid://o0lk0w3dqiap" path="res://UI/Button/ButtonAdvanced.tscn" id="1_l4kad"]
+[ext_resource type="ButtonGroup" uid="uid://cbiyu5xtqra26" path="res://UI/Button/button_group_answer.tres" id="2_311a7"]
+[ext_resource type="Script" uid="uid://bqjkn8jac1nhn" path="res://Screens/ScreenQuizz/Answer/ButtonAdvancedAnswer.gd" id="2_j6d3l"]
+[ext_resource type="AudioStream" uid="uid://c01swyuk4jupw" path="res://Screens/ScreenQuizz/Answer/audio/button_impact/button_impact_audio_stream_interactive.tres" id="3_knikx"]
+
+[node name="ButtonAdvancedAnswer" instance=ExtResource("1_l4kad")]
+custom_minimum_size = Vector2(125, 125)
+theme_override_font_sizes/font_size = 90
+toggle_mode = true
+button_group = ExtResource("2_311a7")
+script = ExtResource("2_j6d3l")
+audio_streams_impact = ExtResource("3_knikx")
+
+[node name="audio_stream_player_impact" type="AudioStreamPlayer" parent="." index="2"]
+unique_name_in_owner = true
+volume_db = -15.0
+playback_type = 2
+
+[node name="coins_parent" type="Control" parent="." index="3"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2

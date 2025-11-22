@@ -1,0 +1,76 @@
+[gd_scene load_steps=6 format=3 uid="uid://nnb3y6dkj1wu"]
+
+[ext_resource type="PackedScene" uid="uid://b8fptph1ueqdu" path="res://Screens/ScreenQuizz/Result/Result.tscn" id="1_dssj6"]
+[ext_resource type="Script" uid="uid://dsuyuu88m720m" path="res://Screens/ScreenQuizz/Result/ResultReset/ResultReset.gd" id="2_v7jyh"]
+[ext_resource type="Script" uid="uid://dwgogbmk0ttp1" path="res://UI/MarginContainerAdvanced.tres.gd" id="4_l42mq"]
+[ext_resource type="Theme" uid="uid://bdi2k2bq1ucu3" path="res://UI/Themes/theme_button_orange.tres" id="4_uitc6"]
+[ext_resource type="PackedScene" uid="uid://cqk8n3lae8iw0" path="res://UI/Button/ButtonAdvancedBig.tscn" id="4_utvqg"]
+
+[node name="ResultReset" instance=ExtResource("1_dssj6")]
+script = ExtResource("2_v7jyh")
+
+[node name="offset" parent="." index="2"]
+scale = Vector2(1e-05, 1e-05)
+
+[node name="MarginContainerAdvanced_CenterContainer_Control_offset#Control" type="CenterContainer" parent="offset/NinePatchRect" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="offset/NinePatchRect/MarginContainerAdvanced_CenterContainer_Control_offset#Control" index="0"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="resume_game_button" parent="offset/NinePatchRect/MarginContainerAdvanced_CenterContainer_Control_offset#Control/VBoxContainer" index="0" instance=ExtResource("4_utvqg")]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("4_uitc6")
+text = "BUTTON_CONTINUE_GAME"
+
+[node name="MarginContainerAdvanced" type="MarginContainer" parent="offset/NinePatchRect/MarginContainerAdvanced_CenterContainer_Control_offset#Control/VBoxContainer" index="1"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 10
+script = ExtResource("4_l42mq")
+margin_right = 0
+margin_left = 0
+margin_top = 0
+margin_bottom = 10
+metadata/_custom_type_script = "uid://dwgogbmk0ttp1"
+
+[node name="continue_game_button" parent="offset/NinePatchRect/MarginContainerAdvanced_CenterContainer_Control_offset#Control/VBoxContainer" index="2" instance=ExtResource("4_utvqg")]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("4_uitc6")
+text = "BUTTON_LOOK_ADD_AND_GO_BACK"
+
+[node name="MarginContainerAdvanced2" type="MarginContainer" parent="offset/NinePatchRect/MarginContainerAdvanced_CenterContainer_Control_offset#Control/VBoxContainer" index="3"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 10
+script = ExtResource("4_l42mq")
+margin_right = 0
+margin_left = 0
+margin_top = 0
+margin_bottom = 10
+metadata/_custom_type_script = "uid://dwgogbmk0ttp1"
+
+[node name="reset_game_button" parent="offset/NinePatchRect/MarginContainerAdvanced_CenterContainer_Control_offset#Control/VBoxContainer" index="4" instance=ExtResource("4_utvqg")]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("4_uitc6")
+text = "BUTTON_RESET_GAME"
+
+[connection signal="pressed" from="offset/NinePatchRect/MarginContainerAdvanced_CenterContainer_Control_offset#Control/VBoxContainer/resume_game_button" to="." method="close"]
+[connection signal="pressed" from="offset/NinePatchRect/MarginContainerAdvanced_CenterContainer_Control_offset#Control/VBoxContainer/continue_game_button" to="." method="close"]
+[connection signal="pressed" from="offset/NinePatchRect/MarginContainerAdvanced_CenterContainer_Control_offset#Control/VBoxContainer/continue_game_button" to="offset/NinePatchRect/MarginContainerAdvanced_CenterContainer_Control_offset#Control/VBoxContainer/continue_game_button" method="call_autoload_function_by_name" binds= ["continue_game"]]
+[connection signal="pressed" from="offset/NinePatchRect/MarginContainerAdvanced_CenterContainer_Control_offset#Control/VBoxContainer/reset_game_button" to="." method="close"]
+[connection signal="pressed" from="offset/NinePatchRect/MarginContainerAdvanced_CenterContainer_Control_offset#Control/VBoxContainer/reset_game_button" to="offset/NinePatchRect/MarginContainerAdvanced_CenterContainer_Control_offset#Control/VBoxContainer/reset_game_button" method="call_autoload_function_by_name" binds= ["reset_game"]]

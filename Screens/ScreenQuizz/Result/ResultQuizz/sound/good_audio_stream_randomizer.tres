@@ -1,0 +1,7 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=2 format=3 uid="uid://dbgm3x6p6f7au"]
+
+[ext_resource type="AudioStream" uid="uid://q51u02qioqo2" path="res://Screens/ScreenQuizz/Result/ResultQuizz/sound/good.ogg" id="1_e32ia"]
+
+[resource]
+streams_count = 1
+stream_0/stream = ExtResource("1_e32ia")

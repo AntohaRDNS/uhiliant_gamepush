@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://br14n8a0vdh0f"]
+
+[ext_resource type="Script" uid="uid://bx353p8uy1oj1" path="res://Screens/ScreenQuizz/Answer/Answer.gd" id="1_jrwlo"]
+[ext_resource type="PackedScene" uid="uid://b45lvxoih1bwe" path="res://Screens/ScreenQuizz/Answer/ButtonAdvancedAnswer.tscn" id="2_b3ao4"]
+[ext_resource type="Theme" uid="uid://c3qaf8oxm3o1k" path="res://UI/Themes/theme_standart_text.tres" id="3_0ptuq"]
+[ext_resource type="Script" uid="uid://dwgogbmk0ttp1" path="res://UI/MarginContainerAdvanced.tres.gd" id="4_dvrk3"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_b3ao4"]
+
+[node name="A_Answer" type="HBoxContainer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 100.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+script = ExtResource("1_jrwlo")
+
+[node name="Timer" type="Timer" parent="."]
+unique_name_in_owner = true
+
+[node name="ButtonAdvancedAnswer" parent="." instance=ExtResource("2_b3ao4")]
+unique_name_in_owner = true
+layout_mode = 2
+button_group = SubResource("ButtonGroup_b3ao4")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+script = ExtResource("4_dvrk3")
+margin_right = 0
+margin_left = 30
+margin_top = 0
+margin_bottom = 0
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme = ExtResource("3_0ptuq")
+text = "ОТВЕТ"
+scroll_active = false
+autowrap_mode = 2
+shortcut_keys_enabled = false
+vertical_alignment = 1
+
+[connection signal="pressed" from="ButtonAdvancedAnswer" to="." method="on_button_pressed"]
+
+[editable path="ButtonAdvancedAnswer"]

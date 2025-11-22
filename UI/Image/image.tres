@@ -1,0 +1,296 @@
+[gd_resource type="VisualShader" load_steps=27 format=3 uid="uid://dno0knj3bmsa1"]
+
+[ext_resource type="Texture2D" uid="uid://cwrpk3ndd2f5f" path="res://UI/Image/scratch_texture.png" id="1_3o3tk"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_wu7r1"]
+expanded_output_ports = [0]
+texture = ExtResource("1_3o3tk")
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_8obba"]
+input_name = "texture"
+
+[sub_resource type="VisualShaderNodeVec2Parameter" id="VisualShaderNodeVec2Parameter_cg0ry"]
+linked_parent_graph_frame = 40
+parameter_name = "texture_scale"
+default_value_enabled = true
+default_value = Vector2(1, 1)
+
+[sub_resource type="VisualShaderNodeVec2Parameter" id="VisualShaderNodeVec2Parameter_7g3o1"]
+linked_parent_graph_frame = 40
+parameter_name = "texture_offset"
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_c6jrr"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_gxo0r"]
+output_port_for_preview = 0
+source = 5
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_u8lqv"]
+default_input_values = [0, Vector2(0, 0)]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_ea3fj"]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_88bl4"]
+parameter_name = "offset"
+hint = 1
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeRemap" id="VisualShaderNodeRemap_gwaoq"]
+default_input_values = [1, 1.0, 2, 0.0, 3, -0.177, 4, 0.2]
+
+[sub_resource type="Curve" id="Curve_i4kgl"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.503528, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_yufhx"]
+curve = SubResource("Curve_i4kgl")
+
+[sub_resource type="VisualShaderNodeCurveTexture" id="VisualShaderNodeCurveTexture_nwh3w"]
+texture = SubResource("CurveTexture_yufhx")
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_a2xmx"]
+operator = 1
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_kyk2k"]
+size = Vector2(244, 402)
+title = "INPUT"
+attached_nodes = PackedInt32Array(21, 22)
+
+[sub_resource type="VisualShaderNodeUVFunc" id="VisualShaderNodeUVFunc_4jfh8"]
+default_input_values = [1, Vector2(1, 1), 2, Vector2(0.5, 0.5)]
+function = 1
+
+[sub_resource type="VisualShaderNodeUVFunc" id="VisualShaderNodeUVFunc_1cnlg"]
+
+[sub_resource type="VisualShaderNodeVaryingGetter" id="VisualShaderNodeVaryingGetter_4jfh8"]
+varying_name = "uv_from_node"
+varying_type = 3
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_b6dia"]
+input_name = "vertex"
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_rb61v"]
+default_input_values = [0, Vector2(0, 0)]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_33ayx"]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeRemap" id="VisualShaderNodeRemap_3rkhc"]
+default_input_values = [1, 0.0, 2, 1700.0, 3, 0.0, 4, 1.0]
+
+[sub_resource type="VisualShaderNodeRemap" id="VisualShaderNodeRemap_lh3e5"]
+default_input_values = [1, 0.0, 2, 594.0, 3, 0.0, 4, 1.0]
+
+[sub_resource type="VisualShaderNodeVec2Parameter" id="VisualShaderNodeVec2Parameter_4jfh8"]
+expanded_output_ports = [0]
+parameter_name = "NodeSize"
+
+[sub_resource type="VisualShaderNodeVaryingSetter" id="VisualShaderNodeVaryingSetter_rcgul"]
+varying_name = "uv_from_node"
+varying_type = 3
+
+[resource]
+code = "shader_type canvas_item;
+render_mode blend_mix;
+
+
+// Varyings
+varying vec2 var_position;
+varying vec2 var_uv_from_node;
+
+uniform vec2 NodeSize;
+uniform float offset : hint_range(0.0, 1.0) = 0.0;
+uniform sampler2D curve_frg_36 : repeat_disable;
+uniform vec2 texture_scale = vec2(1.000000, 1.000000);
+uniform vec2 texture_offset = vec2(0.000000, 0.000000);
+uniform sampler2D tex_frg_14;
+
+
+
+void vertex() {
+// Input:11
+	vec2 n_out11p0 = VERTEX;
+
+
+// VectorDecompose:12
+	float n_out12p0 = n_out11p0.x;
+	float n_out12p1 = n_out11p0.y;
+
+
+// Vector2Parameter:16
+	vec2 n_out16p0 = NodeSize;
+	float n_out16p1 = n_out16p0.r;
+	float n_out16p2 = n_out16p0.g;
+
+
+	float n_out14p0;
+// Remap:14
+	float n_in14p1 = 0.00000;
+	float n_in14p3 = 0.00000;
+	float n_in14p4 = 1.00000;
+	{
+		float __input_range = n_out16p1 - n_in14p1;
+		float __output_range = n_in14p4 - n_in14p3;
+		n_out14p0 = n_in14p3 + __output_range * ((n_out12p0 - n_in14p1) / __input_range);
+	}
+
+
+	float n_out15p0;
+// Remap:15
+	float n_in15p1 = 0.00000;
+	float n_in15p3 = 0.00000;
+	float n_in15p4 = 1.00000;
+	{
+		float __input_range = n_out16p2 - n_in15p1;
+		float __output_range = n_in15p4 - n_in15p3;
+		n_out15p0 = n_in15p3 + __output_range * ((n_out12p1 - n_in15p1) / __input_range);
+	}
+
+
+// VectorCompose:13
+	vec2 n_out13p0 = vec2(n_out14p0, n_out15p0);
+
+
+// VaryingSetter:9
+	var_uv_from_node = n_out13p0;
+
+
+	var_position = vec2(0.0);
+}
+
+void fragment() {
+// Input:27
+	vec2 n_out27p0 = UV;
+
+
+// VectorDecompose:30
+	float n_out30p0 = n_out27p0.x;
+	float n_out30p1 = n_out27p0.y;
+
+
+// FloatParameter:34
+	float n_out34p0 = offset;
+
+
+// CurveTexture:36
+	float n_out36p0 = texture(curve_frg_36, vec2(n_out34p0)).r;
+
+
+	float n_out35p0;
+// Remap:35
+	float n_in35p1 = 1.00000;
+	float n_in35p2 = 0.00000;
+	float n_in35p3 = -0.17700;
+	float n_in35p4 = 0.20000;
+	{
+		float __input_range = n_in35p2 - n_in35p1;
+		float __output_range = n_in35p4 - n_in35p3;
+		n_out35p0 = n_in35p3 + __output_range * ((n_out36p0 - n_in35p1) / __input_range);
+	}
+
+
+// FloatOp:37
+	float n_out37p0 = n_out30p1 - n_out35p0;
+
+
+// VectorCompose:31
+	vec2 n_out31p0 = vec2(n_out30p0, n_out37p0);
+
+
+	vec4 n_out3p0;
+// Texture2D:3
+	n_out3p0 = texture(TEXTURE, n_out31p0);
+
+
+// VaryingGetter:43
+	vec2 n_out43p0 = var_uv_from_node;
+
+
+// Vector2Parameter:21
+	vec2 n_out21p0 = texture_scale;
+
+
+// UVFunc:41
+	vec2 n_in41p2 = vec2(0.50000, 0.50000);
+	vec2 n_out41p0 = (n_out43p0 - n_in41p2) * n_out21p0 + n_in41p2;
+
+
+// Vector2Parameter:22
+	vec2 n_out22p0 = texture_offset;
+
+
+// UVFunc:42
+	vec2 n_in42p1 = vec2(1.00000, 1.00000);
+	vec2 n_out42p0 = n_out22p0 * n_in42p1 + n_out41p0;
+
+
+// Texture2D:14
+	vec4 n_out14p0 = texture(tex_frg_14, n_out42p0);
+
+
+// Output:0
+	COLOR.rgb = vec3(n_out3p0.xyz);
+	COLOR.a = n_out14p0.x;
+
+
+}
+"
+mode = 1
+flags/light_only = false
+varyings/position = "0,3"
+varyings/uv_from_node = "0,3"
+nodes/vertex/0/position = Vector2(487.52, 122.716)
+nodes/vertex/9/node = SubResource("VisualShaderNodeVaryingSetter_rcgul")
+nodes/vertex/9/position = Vector2(480, 400)
+nodes/vertex/11/node = SubResource("VisualShaderNodeInput_b6dia")
+nodes/vertex/11/position = Vector2(-1020, 460)
+nodes/vertex/12/node = SubResource("VisualShaderNodeVectorDecompose_rb61v")
+nodes/vertex/12/position = Vector2(-660, 440)
+nodes/vertex/13/node = SubResource("VisualShaderNodeVectorCompose_33ayx")
+nodes/vertex/13/position = Vector2(100, 360)
+nodes/vertex/14/node = SubResource("VisualShaderNodeRemap_3rkhc")
+nodes/vertex/14/position = Vector2(-200, 180)
+nodes/vertex/15/node = SubResource("VisualShaderNodeRemap_lh3e5")
+nodes/vertex/15/position = Vector2(-200, 480)
+nodes/vertex/16/node = SubResource("VisualShaderNodeVec2Parameter_4jfh8")
+nodes/vertex/16/position = Vector2(-720, 140)
+nodes/vertex/connections = PackedInt32Array(11, 0, 12, 0, 13, 0, 9, 0, 14, 0, 13, 0, 12, 1, 15, 0, 15, 0, 13, 1, 12, 0, 14, 0, 16, 1, 14, 2, 16, 2, 15, 2)
+nodes/fragment/0/position = Vector2(2700, 580)
+nodes/fragment/2/node = SubResource("VisualShaderNodeInput_8obba")
+nodes/fragment/2/position = Vector2(1080, -20)
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture_gxo0r")
+nodes/fragment/3/position = Vector2(1640, -180)
+nodes/fragment/14/node = SubResource("VisualShaderNodeTexture_wu7r1")
+nodes/fragment/14/position = Vector2(1520, 1060)
+nodes/fragment/21/node = SubResource("VisualShaderNodeVec2Parameter_cg0ry")
+nodes/fragment/21/position = Vector2(-660, 920)
+nodes/fragment/22/node = SubResource("VisualShaderNodeVec2Parameter_7g3o1")
+nodes/fragment/22/position = Vector2(-660, 1200)
+nodes/fragment/27/node = SubResource("VisualShaderNodeInput_c6jrr")
+nodes/fragment/27/position = Vector2(-380, -220)
+nodes/fragment/30/node = SubResource("VisualShaderNodeVectorDecompose_u8lqv")
+nodes/fragment/30/position = Vector2(20, -240)
+nodes/fragment/31/node = SubResource("VisualShaderNodeVectorCompose_ea3fj")
+nodes/fragment/31/position = Vector2(1140, -220)
+nodes/fragment/34/node = SubResource("VisualShaderNodeFloatParameter_88bl4")
+nodes/fragment/34/position = Vector2(-680, 140)
+nodes/fragment/35/node = SubResource("VisualShaderNodeRemap_gwaoq")
+nodes/fragment/35/position = Vector2(20, 140)
+nodes/fragment/36/node = SubResource("VisualShaderNodeCurveTexture_nwh3w")
+nodes/fragment/36/position = Vector2(-360, 140)
+nodes/fragment/37/node = SubResource("VisualShaderNodeFloatOp_a2xmx")
+nodes/fragment/37/position = Vector2(540, 20)
+nodes/fragment/40/node = SubResource("VisualShaderNodeFrame_kyk2k")
+nodes/fragment/40/position = Vector2(-700, 880)
+nodes/fragment/41/node = SubResource("VisualShaderNodeUVFunc_4jfh8")
+nodes/fragment/41/position = Vector2(740, 980)
+nodes/fragment/42/node = SubResource("VisualShaderNodeUVFunc_1cnlg")
+nodes/fragment/42/position = Vector2(1140, 1060)
+nodes/fragment/43/node = SubResource("VisualShaderNodeVaryingGetter_4jfh8")
+nodes/fragment/43/position = Vector2(320, 960)
+nodes/fragment/connections = PackedInt32Array(27, 0, 30, 0, 2, 0, 3, 2, 34, 0, 36, 0, 36, 0, 35, 0, 30, 1, 37, 0, 35, 0, 37, 1, 30, 0, 31, 0, 31, 0, 3, 0, 37, 0, 31, 1, 21, 0, 41, 1, 41, 0, 42, 0, 22, 0, 42, 2, 42, 0, 14, 0, 43, 0, 41, 0, 14, 0, 0, 1, 3, 0, 0, 0)

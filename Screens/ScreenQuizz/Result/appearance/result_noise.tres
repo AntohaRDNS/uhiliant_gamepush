@@ -1,0 +1,7 @@
+[gd_resource type="FastNoiseLite" load_steps=0 format=3 uid="uid://bq5d5ropjkkaw"]
+
+[resource]
+offset = Vector3(-40, 0, 0)
+fractal_type = 0
+domain_warp_enabled = true
+metadata/_preview_in_3d_space_ = true

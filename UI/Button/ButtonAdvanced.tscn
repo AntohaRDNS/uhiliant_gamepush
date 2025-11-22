@@ -1,0 +1,53 @@
+[gd_scene load_steps=10 format=3 uid="uid://o0lk0w3dqiap"]
+
+[ext_resource type="Theme" uid="uid://cwpynsfu56myj" path="res://UI/Themes/theme_button_green.tres" id="1_jp0rm"]
+[ext_resource type="Script" uid="uid://cc6hkluafxy7i" path="res://UI/Button/ButtonAdvanced.gd" id="2_xxxt5"]
+[ext_resource type="AudioStream" uid="uid://b4rt2eqt0c1s2" path="res://UI/Button/audio/button_hover/buttons_hover_audio_stream_randomizer.tres" id="3_sx8no"]
+[ext_resource type="Animation" uid="uid://dn6k0g2rsjaqf" path="res://UI/Button/animations/default.anim" id="8_rru1h"]
+[ext_resource type="Animation" uid="uid://clysyg0xan7fx" path="res://UI/Button/animations/hover.anim" id="9_gw3jp"]
+[ext_resource type="Animation" uid="uid://q8nkuchs640w" path="res://UI/Button/animations/pressed.anim" id="10_xyqun"]
+[ext_resource type="Animation" uid="uid://sym6af38w47n" path="res://UI/Button/animations/unhover.anim" id="11_3drbt"]
+
+[sub_resource type="Curve" id="Curve_c153v"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.100982, 0.135516), 3.11301, 3.11301, 0, 0, Vector2(0.255259, 1), 0.0, 0.0, 0, 0, Vector2(0.569425, 1), -0.0705726, -0.0705726, 0, 0, Vector2(0.884993, 0.164987), -4.50276, -4.50276, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x41xf"]
+_data = {
+&"default": ExtResource("8_rru1h"),
+&"hover": ExtResource("9_gw3jp"),
+&"pressed": ExtResource("10_xyqun"),
+&"unhover": ExtResource("11_3drbt")
+}
+
+[node name="ButtonAdvanced" type="Button"]
+custom_minimum_size = Vector2(100, 100)
+offset_right = 100.0
+offset_bottom = 100.0
+pivot_offset = Vector2(50, 50)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_jp0rm")
+disabled = true
+text = "A"
+script = ExtResource("2_xxxt5")
+animation_curve = SubResource("Curve_c153v")
+audio_streams_hover = ExtResource("3_sx8no")
+metadata/_custom_type_script = "uid://cc6hkluafxy7i"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_x41xf")
+}
+
+[node name="audio_stream_player_standart" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = 5.0
+playback_type = 1
+
+[connection signal="button_down" from="." to="." method="on_button_down"]
+[connection signal="button_up" from="." to="." method="on_button_up"]
+[connection signal="mouse_entered" from="." to="." method="on_button_hover"]
+[connection signal="mouse_exited" from="." to="." method="on_button_unhover"]
+[connection signal="pressed" from="." to="." method="on_button_pressed"]

@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://di81itgojrm2q"]
+
+[ext_resource type="Material" uid="uid://cxxd8rupxiv0c" path="res://Fader/fader.material" id="1_n0cid"]
+[ext_resource type="Script" uid="uid://ba5xbl1nraiym" path="res://Fader/Fader.gd" id="2_2nqdf"]
+[ext_resource type="AudioStream" uid="uid://uu78sij8eh2r" path="res://Fader/swipe_randomizer.tres" id="6_cwhum"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cecfm"]
+
+[node name="Fader" type="TextureRect"]
+material = ExtResource("1_n0cid")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("PlaceholderTexture2D_cecfm")
+script = ExtResource("2_2nqdf")
+
+[node name="sound_swipe" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("6_cwhum")
+volume_db = -30.0

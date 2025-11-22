@@ -1,0 +1,41 @@
+[gd_resource type="VisualShader" load_steps=3 format=3 uid="uid://cj8davmjdh64q"]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_vo35u"]
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_1nlai"]
+parameter_name = "fade"
+hint = 1
+default_value_enabled = true
+
+[resource]
+code = "shader_type canvas_item;
+render_mode blend_mix;
+
+uniform float fade : hint_range(0.0, 1.0) = 0.0;
+
+
+
+void fragment() {
+// FloatConstant:2
+	float n_out2p0 = 0.000000;
+
+
+// FloatParameter:3
+	float n_out3p0 = fade;
+
+
+// Output:0
+	COLOR.rgb = vec3(n_out2p0);
+	COLOR.a = n_out3p0;
+
+
+}
+"
+mode = 1
+flags/light_only = false
+nodes/fragment/0/position = Vector2(640, 160)
+nodes/fragment/2/node = SubResource("VisualShaderNodeFloatConstant_vo35u")
+nodes/fragment/2/position = Vector2(320, 140)
+nodes/fragment/3/node = SubResource("VisualShaderNodeFloatParameter_1nlai")
+nodes/fragment/3/position = Vector2(240, 240)
+nodes/fragment/connections = PackedInt32Array(3, 0, 0, 1, 2, 0, 0, 0)

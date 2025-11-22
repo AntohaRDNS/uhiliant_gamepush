@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cjnvrddasbr56"]
+
+[ext_resource type="AudioStream" uid="uid://8ecv4xpo8bvk" path="res://MusicPlayer/music_idle.ogg" id="1_4wowg"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer"]
+process_mode = 3
+stream = ExtResource("1_4wowg")
+autoplay = true

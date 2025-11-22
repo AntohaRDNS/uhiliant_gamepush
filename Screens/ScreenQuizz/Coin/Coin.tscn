@@ -1,0 +1,64 @@
+[gd_scene load_steps=11 format=3 uid="uid://dq0jxgsi78v81"]
+
+[ext_resource type="Script" uid="uid://buigw5tcs5myn" path="res://Screens/ScreenQuizz/Coin/Coin.gd" id="1_rhhuy"]
+[ext_resource type="AudioStream" uid="uid://ceo74hjt2wvwh" path="res://Screens/ScreenQuizz/Coin/sound/coin_sfx_audio_stream_randomizer.tres" id="2_gt2sg"]
+[ext_resource type="Texture2D" uid="uid://dua1nqtbce8iq" path="res://UI/Button/coin_spritesheet.png" id="3_ihjl8"]
+[ext_resource type="Animation" uid="uid://byjheofj5auux" path="res://Screens/ScreenQuizz/Coin/animations/coin_default.anim" id="3_pgyyl"]
+[ext_resource type="Animation" uid="uid://dexhc2biklkix" path="res://Screens/ScreenQuizz/Coin/animations/coin_rotate.anim" id="4_ttial"]
+[ext_resource type="Animation" uid="uid://cvmur5a72bp6p" path="res://Screens/ScreenQuizz/Coin/animations/coin_appear.anim" id="5_jkaxf"]
+[ext_resource type="Material" uid="uid://c601vjx5e4be8" path="res://Screens/ScreenQuizz/Coin/appearance/coin.material" id="6_ttial"]
+
+[sub_resource type="Curve" id="Curve_hnlk0"]
+bake_resolution = 200
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.0426829, 0.22602), 7.18241, 7.18241, 0, 0, Vector2(0.0731707, 0.648842), 4.86911, 4.86911, 0, 0, Vector2(0.314024, 1), 0.0, 0.0, 0, 0, Vector2(0.699695, 1), 0.0, 0.0, 0, 0, Vector2(0.945122, 0.555678), -6.19706, -6.19706, 0, 0, Vector2(0.972561, 0.186604), -7.05183, -7.05183, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 8
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7lqys"]
+_data = {
+&"coin_appear": ExtResource("5_jkaxf"),
+&"coin_default": ExtResource("3_pgyyl"),
+&"coin_rotate": ExtResource("4_ttial")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jueab"]
+radius = 89.0044
+
+[node name="Coin" type="Node2D" groups=["coins"]]
+script = ExtResource("1_rhhuy")
+animation_curve = SubResource("Curve_hnlk0")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." groups=["coins"]]
+unique_name_in_owner = true
+stream = ExtResource("2_gt2sg")
+volume_db = -15.0
+playback_type = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." groups=["coins"]]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_7lqys")
+}
+autoplay = "coin_default"
+next/coin_appear = &"coin_rotate"
+next/coin_default = &"coin_rotate"
+blend_times = [&"coin_appear", &"coin_appear", 1.0, &"coin_appear", &"coin_rotate", 1.0]
+
+[node name="Area2D" type="Area2D" parent="." groups=["coins"]]
+unique_name_in_owner = true
+scale = Vector2(0.375, 0.375)
+collision_layer = 2
+collision_mask = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["coins"]]
+shape = SubResource("CircleShape2D_jueab")
+
+[node name="offset" type="Node2D" parent="." groups=["coins"]]
+unique_name_in_owner = true
+
+[node name="Sprite2D" type="Sprite2D" parent="offset" groups=["coins"]]
+material = ExtResource("6_ttial")
+scale = Vector2(0.752393, 0.752393)
+texture = ExtResource("3_ihjl8")
+hframes = 6
+vframes = 2

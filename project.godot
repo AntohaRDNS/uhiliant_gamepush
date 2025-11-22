@@ -1,0 +1,74 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="uhiliant"
+config/version="1.0.0"
+run/main_scene="res://Main/Base.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+run/low_processor_mode=true
+boot_splash/show_image=false
+boot_splash/fullsize=false
+
+[audio]
+
+buses/default_bus_layout=""
+general/text_to_speech=true
+
+[autoload]
+
+Bridge="*res://addons/playgama_bridge/bridge.gd"
+Main="*res://Main/Main.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=2
+window/size/always_on_top=true
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
+window/dpi/allow_hidpi=false
+
+[editor]
+
+movie_writer/movie_file="/mnt/data_05tb/Art/Games/uhiliant/sources/movie/movie.png."
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/csv-data-importer/plugin.cfg", "res://addons/playgama_bridge/plugin.cfg")
+
+[filesystem]
+
+import/blender/enabled=false
+
+[global_group]
+
+coins=""
+screen_listener=""
+
+[internationalization]
+
+locale/translation_remaps={
+"res://csv/csv_data.csv": PackedStringArray("res://csv/csv_data_en.csv:en", "res://csv/csv_data_ru.csv:ru")
+}
+locale/translations=PackedStringArray("res://localization/localization.ru.translation", "res://localization/localization.en.translation")
+locale/test="ru"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+driver/depth_prepass/enable=false
+environment/subsurface_scattering/subsurface_scattering_quality=0
+environment/volumetric_fog/use_filter=0
+environment/defaults/default_clear_color=Color(0.132281, 0.176008, 0.172793, 1)

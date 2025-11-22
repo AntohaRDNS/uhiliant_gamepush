@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cxumjsblfg0po"]
+
+[ext_resource type="Shader" uid="uid://dno0knj3bmsa1" path="res://UI/Image/image.tres" id="1_nws76"]
+
+[resource]
+shader = ExtResource("1_nws76")
+shader_parameter/NodeSize = Vector2(1700, 594)
+shader_parameter/offset = 0.0
+shader_parameter/texture_scale = Vector2(1, 1)
+shader_parameter/texture_offset = Vector2(0, 0)

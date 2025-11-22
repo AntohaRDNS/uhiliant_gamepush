@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=3 uid="uid://x7ee3q1wcoid"]
+
+[ext_resource type="Script" uid="uid://b24wj87v28nbq" path="res://Screens/Screen.gd" id="1_68qfr"]
+[ext_resource type="Script" uid="uid://cfp1lg54s27te" path="res://Audio/AudioStreamPlayerAdvanced.gd" id="2_12fup"]
+[ext_resource type="Script" uid="uid://dwgogbmk0ttp1" path="res://UI/MarginContainerAdvanced.tres.gd" id="2_6122v"]
+
+[node name="Screen" type="Control"]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_68qfr")
+
+[node name="audio_stream_player" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+playback_type = 1
+script = ExtResource("2_12fup")
+
+[node name="MarginContainerAdvanced" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("2_6122v")
+margin_right = 20
+margin_left = 20
+margin_top = 20
+margin_bottom = 20
+metadata/_custom_type_script = "uid://dwgogbmk0ttp1"

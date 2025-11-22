@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3 uid="uid://dtngn0xhbo6gn"]
+
+[ext_resource type="Material" uid="uid://bjshaacxs4ctn" path="res://Background/military.material" id="1_hxy3p"]
+[ext_resource type="Texture2D" uid="uid://dgtdtlcq5vry2" path="res://Background/military.png" id="2_ax6ms"]
+[ext_resource type="Texture2D" uid="uid://qha1n4xwf4ki" path="res://Background/vignette.tres" id="3_hxy3p"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_n6dew"]
+blend_mode = 3
+light_mode = 1
+
+[node name="Background" type="Control"]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0442993, 0.131898, 0.128462, 1)
+metadata/_edit_lock_ = true
+
+[node name="military" type="TextureRect" parent="ColorRect"]
+modulate = Color(1, 1, 1, 0.392157)
+material = ExtResource("1_hxy3p")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+texture = ExtResource("2_ax6ms")
+stretch_mode = 1
+
+[node name="vignette" type="TextureRect" parent="."]
+material = SubResource("CanvasItemMaterial_n6dew")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_hxy3p")
