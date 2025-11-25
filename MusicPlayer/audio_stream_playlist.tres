@@ -1,4 +1,4 @@
-[gd_resource type="AudioStreamPlaylist" format=3 uid="uid://e7ngncbnf02r"]
+[gd_resource type="AudioStreamPlaylist" load_steps=0 format=3 uid="uid://e7ngncbnf02r"]
 
 [resource]
 shuffle = true

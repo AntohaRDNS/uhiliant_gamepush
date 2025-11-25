@@ -38,8 +38,8 @@ func _ready() -> void:
 
 func _ready_after_gp(success: bool = false) -> void:
 	
-	if !success:
-		return
+	#if !success:
+		#return
 	
 	show_sticky()
 	init_language()

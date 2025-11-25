@@ -30,6 +30,10 @@ func initialize(_main: Main, _csv_parser: CSVParser) -> void:
 
 
 func save_data(_current_row: int, _moneys: int) -> void:
+	
+	if OS.get_name() != "Web":
+		return
+		
 	print("SAVE")
 	var data_at_turn: Array = [_current_row, _moneys]
 	data_at_each_turn.push_back(data_at_turn)

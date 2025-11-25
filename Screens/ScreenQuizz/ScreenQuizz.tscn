@@ -42,7 +42,6 @@ anti_aliasing_size = 2.0
 offset_top = 0.0
 offset_bottom = 0.0
 script = ExtResource("1_jrrnm")
-metadata/_edit_horizontal_guides_ = [43.0]
 
 [node name="audio_stream_player" parent="." index="0"]
 delay = 0.1

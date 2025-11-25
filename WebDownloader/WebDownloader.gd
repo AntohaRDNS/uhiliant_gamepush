@@ -15,25 +15,25 @@ var sound: AudioStreamMP3
 
 func initialize() -> void:
 	# I production - yandex games urls
-	URL_BASE = (func() -> String:
-		var url: String = ""
-		if(OS.get_name() == "Web"):
-			url = JavaScriptBridge.get_interface("window").location.href # https://s3.eponesh.com/games/draft/24945/v42/
-			print("URL BASE: " + str(url))
-		return url).call()
-	
-	URL_MAIN_IMAGES = URL_BASE + "resources/main_images/"
-	URL_MAIN_VOICES = (func(): return URL_BASE + "resources/main_voices_" + BridgeController.get_language()).call() + "/" # main_voices_ru
-	URL_CHARACTER_IMAGES = URL_BASE + "resources/character_images/"
-	URL_MUSIC = URL_BASE + "resources/musics/"
+	#URL_BASE = (func() -> String:
+		#var url: String = ""
+		#if(OS.get_name() == "Web"):
+			#url = JavaScriptBridge.get_interface("window").location.href # https://s3.eponesh.com/games/draft/24945/v42/
+			#url = url + "resources/"
+			#print("URL BASE: " + str(url))
+		#return url).call()
+	#
+	#URL_MAIN_IMAGES = URL_BASE + "main_images/"
+	#URL_MAIN_VOICES = (func(): return URL_BASE + "main_voices_" + BridgeController.get_language()).call() + "/" # main_voices_ru
+	#URL_CHARACTER_IMAGES = URL_BASE + "character_images/"
+	#URL_MUSIC = URL_BASE + "musics/"
 	
 	# II test - yandex cloud urls 
-	#URL_BASE = "https://a-bucket.website.yandexcloud.net/jason_statham/"
-	#URL_MAIN_IMAGES = URL_BASE + "images/"
-	#URL_MAIN_VOICES = URL_BASE + "voices/"
-	#URL_CHARACTER_IMAGES = URL_BASE + "images_character/"
-	#URL_MUSIC = URL_BASE + "musics/"
-
+	URL_BASE = "https://a-bucket.website.yandexcloud.net/uhiliant/"
+	URL_MAIN_IMAGES = URL_BASE + "main_images/"
+	URL_MAIN_VOICES = URL_BASE + "voices/"
+	URL_CHARACTER_IMAGES = URL_BASE + "character_images/"
+	URL_MUSIC = URL_BASE + "musics/"
 	pass
 	
 
@@ -134,6 +134,7 @@ func _create_texture_png_from_data(result, response_code, headers, body):
 	pass
 
 var img_url_0: String 
+	
 	
 # load audio
 func load_audio_mp3(_url: String) -> AudioStreamMP3:

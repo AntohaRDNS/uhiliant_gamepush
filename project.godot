@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="jason_statham"
+config/name="uhiliant"
 run/main_scene="res://Main/MainScene.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 boot_splash/bg_color=Color(0.16828704, 0.09057983, 0.2777629, 1)
@@ -41,8 +41,8 @@ enabled=PackedStringArray("res://addons/csv-data-importer/plugin.cfg", "res://ad
 
 [game_push]
 
-config/project_id="24945"
-config/token="mOPm8rxGg7sCnI15Cs9Gi6wHhaHgMS8C"
+config/project_id="25326"
+config/token="cjIehGaXl3DgPpNOasVunUcL67g6tkA9"
 config/is_archive=false
 config/archive_name="index.zip"
 
